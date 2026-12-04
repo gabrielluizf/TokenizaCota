@@ -4,6 +4,7 @@ contracts/node_modules/
 video/node_modules/
 video/out/
 .agents/
+skills-lock.json
 
 # Build & cache
 dist/
