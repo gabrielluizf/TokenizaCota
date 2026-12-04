@@ -21,7 +21,7 @@ export function Hero({ onSelectTab }: HeroProps) {
 
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#8A6943]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#6E5232]">
                 O que é a minha cota, afinal?
               </p>
               <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
@@ -99,7 +99,7 @@ export function Hero({ onSelectTab }: HeroProps) {
 
       {/* Bloco 2: O que voce ganha */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#8A6943]">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#6E5232]">
           Por que isso importa para quem nunca investiu
         </p>
         <h2 className="mt-1 font-display text-2xl font-extrabold text-ink sm:text-3xl">
@@ -142,7 +142,7 @@ export function Hero({ onSelectTab }: HeroProps) {
       {/* Bloco 3: Como funciona em 3 passos */}
       <section className="border-y border-[#2C2924]/10 bg-[#FAF8F3] py-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#8A6943]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#6E5232]">
             Ciclo completo
           </p>
           <h2 className="mt-1 font-display text-2xl font-extrabold text-ink sm:text-3xl">
@@ -192,7 +192,7 @@ export function Hero({ onSelectTab }: HeroProps) {
       {/* Bloco 4: Exemplo concreto com valores ficticios + 1 CTA */}
       <section className="mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-6">
         <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-6 shadow-sm sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#8A6943]">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#6E5232]">
             Exemplo concreto (valores fictícios)
           </p>
           <h2 className="mt-1 font-display text-2xl font-extrabold text-ink">
