@@ -33,7 +33,8 @@ Executado em 04/12/2026 sobre o pacote do aplicativo web (`package.json`):
 | **Fontes (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`)** | Google Fonts | SIL Open Font License 1.1 (OFL-1.1) |
 | **Ícones de UI (`lucide-react`)** | Lucide Contributors | ISC |
 | **Favicon (`public/favicon.svg`)** | Autoria própria da equipe | MIT |
-| **Mascote Lina (`public/lina/*.png`)** | Kit oficial do Hacklab Glina (`hacklabglina.com`) | Uso autorizado pela Organizadora dentro do Hacklab Glina 2026 (mantendo proporções, cores originais e as 2 regras de conduta) |
+| **Mascote Lina (`public/lina/*.png` e `video/public/lina/*.png` — 10 poses oficiais)** | Kit oficial do Hacklab Glina (`hacklabglina.com`: `ola`, `avatar`, `cofrinho`, `pensando`, `alerta`, `comemorando`, `apontando`, `checklist`, `confiante`, `explicando`) | Uso autorizado pela Organizadora dentro do Hacklab Glina 2026 (mantendo proporções transparentes, cores originais — azul-petróleo, laranja queimado, marrom, bege — e as 2 regras de conduta) |
+| **Capa do time 16:9 (`docs/capa-time.png` e `public/capa-time.png`)** | Autoria própria da equipe com as poses oficiais da Lina | MIT + kit oficial Lina |
 | **Paleta de cores do app e vídeo** | Inspirada na identidade visual oficial do Hacklab Glina (`identity.css`: marfim `#F4F2ED`, areia `#EAE6DC`, carvão `#2C2924`, bronze `#8A6943`) | Adaptada com contraste WCAG AA+ |
 | **Contrato (`contracts/CotaVivaToken.sol`)** | Autoria própria + `@openzeppelin/contracts` | MIT |
 | **Áudio e SFX do vídeo (`video/public/audio/`)** | Síntese local com `msedge-tts` (MIT, fora do app) + efeitos sonoros matemáticos autorais (`sfx-click.wav`, `sfx-stamp.wav`) | MIT (geração local) |

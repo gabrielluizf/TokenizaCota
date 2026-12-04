@@ -348,6 +348,10 @@ const Step1MintScene: React.FC<{ withAudio: boolean }> = ({ withAudio }) => {
               keyValue="Taxas: -R$ 84,00"
               accent="petrol"
             />
+            <LinaNote
+              pose="lina-cofrinho"
+              text="Cada US$ 10 líquidos viram 1 cota numerada no recibo."
+            />
           </Sequence>
           <Sequence from={splitMinted} durationInFrames={SCENE_DURATIONS.step1Mint - splitMinted} layout="none">
             <Callout
@@ -451,7 +455,7 @@ const Step2TransferScene: React.FC<{ withAudio: boolean }> = ({ withAudio }) => 
             <Stamp label="TRANSFERIDA" popAtFrame={fUpdated + 8} />
           </div>
           <LinaNote
-            pose="lina-explicando"
+            pose="lina-apontando"
             text="Ninguém rasga o recibo antigo: o sistema apenas adiciona uma nova linha."
           />
         </div>
@@ -706,6 +710,10 @@ const VerifySepoliaScene: React.FC<{ withAudio: boolean }> = ({ withAudio }) => 
               accent="red"
             />
           </Sequence>
+          <LinaNote
+            pose="lina-checklist"
+            text="Conferência transparente em português simples com link para a prova original."
+          />
         </div>
 
         <div style={{ height: '100%' }}>

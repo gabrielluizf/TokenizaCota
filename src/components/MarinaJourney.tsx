@@ -403,7 +403,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
 
               <div className="mt-4">
                 <LinaTip
-                  pose="ola"
+                  pose="cofrinho"
                   title="Lina explica"
                   message="Pense na cota como uma fatia de um imóvel em grupo: aqui, cada R$ 50 líquidos (US$ 10) viram 1 cota no seu recibo."
                 />
@@ -488,7 +488,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
 
               <div className="mt-4">
                 <LinaTip
-                  pose="explicando"
+                  pose="apontando"
                   title="Lina explica"
                   message="Ninguém rasga o recibo antigo: o Livro Público apenas grava uma nova linha mostrando o novo dono."
                 />
@@ -727,7 +727,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
 
               <div className="mt-4">
                 <LinaTip
-                  pose={redeemedBrlCents !== null ? 'comemorando' : 'explicando'}
+                  pose={redeemedBrlCents !== null ? 'comemorando' : 'pensando'}
                   title="Lina explica"
                   message="O recibo garante transparência do histórico, mas o valor da cota oscila conforme os ativos."
                 />

@@ -244,6 +244,13 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                   <span>Abrir exemplo local da Marina</span>
                 </button>
               </div>
+              <div className="mt-4">
+                <LinaTip
+                  pose="alerta"
+                  title="Lina avisa"
+                  message="Sem pânico: falha no servidor público não significa que suas cotas sumiram."
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -293,8 +300,8 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
               />
 
               <LinaTip
-                pose="explicando"
-                title="Lina lembra"
+                pose="checklist"
+                title="Lina confere com você"
                 message="Saldo zero e falha de conexão nunca se misturam: quando há erro de rede, um alerta vermelho explica."
               />
             </div>
@@ -409,6 +416,12 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                   {snapshot.reconciliationExplanation}
                 </p>
               </Accordion>
+
+              <LinaTip
+                pose="confiante"
+                title="Lina mostra o exemplo"
+                message="Este modo usa dados fictícios locais para você testar emissão, bloqueio e resgate mesmo sem internet."
+              />
             </div>
 
             <div className="lg:col-span-7">

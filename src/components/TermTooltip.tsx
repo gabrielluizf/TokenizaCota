@@ -60,10 +60,19 @@ export function TermTooltip({ termKey, children }: TermTooltipProps) {
           role="note"
           className="absolute left-0 top-full z-50 mt-2 block w-72 max-w-[85vw] rounded-xl border border-[#2C2924]/20 bg-[#FAF8F3] p-3.5 text-left text-xs leading-relaxed text-[#241F1B] shadow-lg sm:w-80"
         >
-          <span className="flex items-start justify-between gap-2">
-            <strong className="font-display text-xs font-extrabold uppercase tracking-wider text-[#6E5232]">
-              {entry.term}
-            </strong>
+          <span className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2">
+              <img
+                src="/lina/lina-avatar.png"
+                alt=""
+                width={24}
+                height={24}
+                className="h-6 w-6 shrink-0 object-contain"
+              />
+              <strong className="font-display text-xs font-extrabold uppercase tracking-wider text-[#6E5232]">
+                Lina traduz · {entry.term}
+              </strong>
+            </span>
             <button
               type="button"
               onClick={() => setOpen(false)}

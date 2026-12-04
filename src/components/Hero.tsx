@@ -3,6 +3,7 @@ import { ActiveTab } from './Header';
 import { TermTooltip } from './TermTooltip';
 import { Accordion } from './Accordion';
 import { BlockchainBoundaryCard } from './BlockchainBoundaryCard';
+import { LinaTip } from './LinaTip';
 
 interface HeroProps {
   onSelectTab: (tab: ActiveTab) => void;
@@ -38,7 +39,15 @@ export function Hero({ onSelectTab }: HeroProps) {
                 você confere o que é seu sem depender de ninguém.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-5">
+            <LinaTip
+              pose="pensando"
+              title="Lina e Glina explicam"
+              message="Na dúvida se o preço só sobe? Não! Por isso mostramos a Marina até quando a cota cai."
+            />
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => onSelectTab('journey')}
@@ -50,9 +59,25 @@ export function Hero({ onSelectTab }: HeroProps) {
               </div>
             </div>
 
-            {/* Analogia visual simples (zero termos tecnicos) */}
+            {/* Analogia visual simples + apresentacao oficial da Lina */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-6 shadow-sm">
+                <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#8A6943]/25 bg-[#F4F2ED] p-3">
+                  <img
+                    src="/lina/lina-ola.png"
+                    alt="Lina acenando com sua caixinha de massinha de modelar"
+                    width={60}
+                    height={60}
+                    className="h-[60px] w-[60px] shrink-0 object-contain"
+                  />
+                  <p className="text-xs leading-snug text-[#3B3630]">
+                    <strong className="block font-display text-xs font-extrabold text-[#6E5232]">
+                      Oi! Eu sou a Lina
+                    </strong>
+                    Com a Glina na minha caixinha de massinha, te mostro sua cota sem jargão.
+                  </p>
+                </div>
+
                 <p className="text-xs font-bold uppercase tracking-wider text-muted">
                   Em 3 ideias simples
                 </p>
@@ -235,7 +260,15 @@ export function Hero({ onSelectTab }: HeroProps) {
             </div>
           </dl>
 
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="mt-5">
+            <LinaTip
+              pose="pensando"
+              title="Lina e Glina explicam"
+              message="Na dúvida se o preço só sobe? Não! Por isso mostramos a Marina até quando a cota cai."
+            />
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={() => onSelectTab('journey')}
@@ -260,7 +293,14 @@ export function Hero({ onSelectTab }: HeroProps) {
           title="Saiba mais: o que o registro público comprova (e o que NÃO comprova)"
           subtitle="Clique para abrir o resumo transparente de limites da tecnologia"
         >
-          <BlockchainBoundaryCard embedded />
+          <div className="space-y-4">
+            <BlockchainBoundaryCard embedded />
+            <LinaTip
+              pose="explicando"
+              title="Lina lembra"
+              message="Quando uma regra depende de documento fora da rede, eu sempre aviso para conferir no regulamento oficial."
+            />
+          </div>
         </Accordion>
       </section>
     </div>

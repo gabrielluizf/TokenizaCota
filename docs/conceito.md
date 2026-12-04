@@ -21,7 +21,7 @@
 - **Marina:** investidora iniciante conduzindo a simulação (`R$ 5.000,00` → `98,320000 cotas`).
 - **Lucas:** destinatário com cadastro aprovado (`30,000000 cotas` transferidas).
 - **Carlos:** perfil com verificação pendente usado para demonstrar o bloqueio preventivo (`BARRADA`).
-- **Lina (mascote oficial do Hacklab Glina):** presente em dicas curtas em linguagem simples, respeitando as regras oficiais (explica e ensina; nunca recomenda investimentos e nunca inventa regras).
+- **Lina (mascote oficial do Hacklab Glina — kit completo de 10 poses):** apresentada na tela inicial (*"Oi! Eu sou a Lina — com a Glina na minha caixinha de massinha..."*), no glossário inline (`avatar`), nos 4 passos da Marina (`cofrinho`, `apontando`, `alerta`, `pensando`/`comemorando`) e nos estados da aba Sepolia (`checklist`, `alerta`, `confiante`), preservando proporções/cores originais e as 2 regras oficiais (explica com leveza; nunca recomenda investimentos e nunca inventa regras).
 
 ---
 
