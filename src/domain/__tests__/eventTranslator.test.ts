@@ -65,7 +65,7 @@ describe('eventTranslator e reconciliacao', () => {
       6,
     );
     expect(blocked.stampLabel).toBe('BARRADA');
-    expect(blocked.subline).toContain('nao concluiu a verificacao de cadastro');
+    expect(blocked.subline).toContain('não concluiu a verificação de cadastro');
   });
 
   it('deduplica eventos repetidos e ordena corretamente eventos no mesmo bloco', () => {

@@ -49,7 +49,7 @@ export function shortenAddress(address: string): string {
 }
 
 export function formatDatePtBr(timestampSec?: number): string {
-  if (!timestampSec) return 'Data em confirmacao';
+  if (!timestampSec) return 'Data em confirmação';
   const date = new Date(timestampSec * 1000);
   return new Intl.DateTimeFormat('pt-BR', {
     day: '2-digit',
@@ -83,13 +83,13 @@ export function deduplicateAndSortEvents(events: ChainEvent[]): ChainEvent[] {
 function translateBlockReason(reasonCode?: string): string {
   switch (reasonCode) {
     case 'RECIPIENT_KYC_PENDING':
-      return 'Esta transferencia nao passou porque o destinatario ainda nao concluiu a verificacao de cadastro.';
+      return 'Esta transferência não passou porque o destinatário ainda não concluiu a verificação de cadastro.';
     case 'JURISDICTION_BLOCKED':
-      return 'Esta transferencia nao passou porque o destino pertence a uma jurisdicao nao habilitada nesta regra.';
+      return 'Esta transferência não passou porque o destino pertence a uma jurisdição não habilitada nesta regra.';
     case 'INSUFFICIENT_BALANCE':
-      return 'Esta transferencia nao passou porque a carteira nao tinha cotas suficientes no momento.';
+      return 'Esta transferência não passou porque a carteira não tinha cotas suficientes no momento.';
     default:
-      return 'Esta transferencia foi barrada por uma regra automatica de seguranca antes de mover cotas.';
+      return 'Esta transferência foi barrada por uma regra automática de segurança antes de mover cotas.';
   }
 }
 
@@ -135,16 +135,16 @@ export function translateEvent(
       id: event.id,
       kind,
       stampLabel: 'EMITIDA',
-      headline: `Voce recebeu ${amountFormatted} ${unitLabel} emitidas neste contrato`,
-      subline: 'Registro de criacao (endereco zero -> sua carteira). Isso prova a emissao do token, nao o pagamento bancario.',
+      headline: `Você recebeu ${amountFormatted} ${unitLabel} emitidas neste contrato`,
+      subline: 'Registro de criação (endereço zero -> sua carteira). Isso prova a emissão do token, não o pagamento bancário.',
       dateLabel,
       amountFormatted,
-      counterpartyShort: 'Emissao do contrato',
+      counterpartyShort: 'Emissão do contrato',
       txHash: event.txHash,
       blockNumber: event.blockNumber.toString(),
       logIndex: event.logIndex,
       explorerUrl,
-      technicalSummary: `Evento Transfer(from=0x0000...0000, to=${shortenAddress(event.to)}, value=${rawUnitsFormatted} unidades minimas)`,
+      technicalSummary: `Evento Transfer(from=0x0000...0000, to=${shortenAddress(event.to)}, value=${rawUnitsFormatted} unidades mínimas)`,
       rawUnitsFormatted,
     };
   }
@@ -154,8 +154,8 @@ export function translateEvent(
       id: event.id,
       kind,
       stampLabel: 'RESGATADA',
-      headline: `Voce devolveu ${amountFormatted} ${unitLabel} para resgate`,
-      subline: 'As cotas foram encerradas no registro publico (enviadas ao endereco zero) para liberar o valor ao investidor.',
+      headline: `Você devolveu ${amountFormatted} ${unitLabel} para resgate`,
+      subline: 'As cotas foram encerradas no registro público (enviadas ao endereço zero) para liberar o valor ao investidor.',
       dateLabel,
       amountFormatted,
       counterpartyShort: 'Encerramento / Resgate',
@@ -163,7 +163,7 @@ export function translateEvent(
       blockNumber: event.blockNumber.toString(),
       logIndex: event.logIndex,
       explorerUrl,
-      technicalSummary: `Evento Transfer(from=${shortenAddress(event.from)}, to=0x0000...0000, value=${rawUnitsFormatted} unidades minimas)`,
+      technicalSummary: `Evento Transfer(from=${shortenAddress(event.from)}, to=0x0000...0000, value=${rawUnitsFormatted} unidades mínimas)`,
       rawUnitsFormatted,
     };
   }
@@ -192,8 +192,8 @@ export function translateEvent(
       id: event.id,
       kind,
       stampLabel: 'RECEBIDA',
-      headline: `Voce recebeu ${amountFormatted} ${unitLabel} de ${shortenAddress(event.from)}`,
-      subline: 'Transferencia entre carteiras confirmada e registrada no livro publico.',
+      headline: `Você recebeu ${amountFormatted} ${unitLabel} de ${shortenAddress(event.from)}`,
+      subline: 'Transferência entre carteiras confirmada e registrada no livro público.',
       dateLabel,
       amountFormatted,
       counterpartyShort: shortenAddress(event.from),
@@ -210,8 +210,8 @@ export function translateEvent(
     id: event.id,
     kind,
     stampLabel: 'TRANSFERIDA',
-    headline: `Voce transferiu ${amountFormatted} ${unitLabel} para ${shortenAddress(event.to)}`,
-    subline: 'As cotas mudaram de mao e o novo dono passou a constar no registro.',
+    headline: `Você transferiu ${amountFormatted} ${unitLabel} para ${shortenAddress(event.to)}`,
+    subline: 'As cotas mudaram de mão e o novo dono passou a constar no registro.',
     dateLabel,
     amountFormatted,
     counterpartyShort: shortenAddress(event.to),
@@ -254,7 +254,7 @@ export function reconcileBalance(
       contractBalanceRaw,
       reconstructedDeltaRaw: 0n,
       headline: 'Saldo zerado confirmado (sem eventos na janela consultada)',
-      explanation: `O contrato respondeu saldo 0 e nao ha movimentacoes entre o bloco ${scannedFromBlock.toString()} e o bloco mais recente.`,
+      explanation: `O contrato respondeu saldo 0 e não há movimentações entre o bloco ${scannedFromBlock.toString()} e o bloco mais recente.`,
     };
   }
 
@@ -264,7 +264,7 @@ export function reconcileBalance(
       contractBalanceRaw,
       reconstructedDeltaRaw: net,
       headline: 'Saldo do contrato bate 100% com a linha do tempo',
-      explanation: 'A soma das entradas menos as saidas registradas nos eventos e exatamente igual ao saldo atual lido do contrato.',
+      explanation: 'A soma das entradas menos as saídas registradas nos eventos é exatamente igual ao saldo atual lido do contrato.',
     };
   }
 
@@ -272,7 +272,7 @@ export function reconcileBalance(
     status: 'window_divergence',
     contractBalanceRaw,
     reconstructedDeltaRaw: net,
-    headline: 'Diferenca detectada entre saldo atual e janela recente de eventos',
-    explanation: `O saldo atual no contrato e diferente da soma dos eventos lidos desde o bloco ${scannedFromBlock.toString()}. Isso pode ocorrer quando houve movimentacoes mais antigas antes dessa janela.`,
+    headline: 'Diferença detectada entre saldo atual e janela recente de eventos',
+    explanation: `O saldo atual no contrato é diferente da soma dos eventos lidos desde o bloco ${scannedFromBlock.toString()}. Isso pode ocorrer quando houve movimentações mais antigas antes dessa janela.`,
   };
 }

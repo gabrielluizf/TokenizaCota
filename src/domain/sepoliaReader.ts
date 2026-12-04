@@ -113,7 +113,7 @@ async function querySingleRpc(
   ]);
 
   if (typeof nameRes === 'string' && nameRes.trim()) tokenName = nameRes;
-  else missingMetadataWarning = 'Nome do contrato ausente; exibindo identificacao padrao.';
+  else missingMetadataWarning = 'Nome do contrato ausente; exibindo identificação padrão.';
 
   if (typeof symbolRes === 'string' && symbolRes.trim()) tokenSymbol = symbolRes;
   if (typeof decimalsRes === 'number') decimals = decimalsRes;
@@ -237,8 +237,8 @@ export async function fetchWalletQuotaReport(
       ok: false,
       error: {
         kind: 'invalid_address',
-        message: 'Esse endereco de carteira nao esta completo. Um endereco valido comeca com 0x e tem 42 caracteres.',
-        technicalDetails: `Entrada recebida: "${trimmed || '(vazio)'}" nao passou em viem.isAddress().`,
+        message: 'Esse endereço de carteira não está completo. Um endereço válido começa com 0x e tem 42 caracteres.',
+        technicalDetails: `Entrada recebida: "${trimmed || '(vazio)'}" não passou em viem.isAddress().`,
         attemptedRpcs: [],
       },
     };
@@ -250,8 +250,8 @@ export async function fetchWalletQuotaReport(
       ok: false,
       error: {
         kind: 'rpc_error',
-        message: 'Nao foi possivel identificar o endereco do contrato configurado na rede de teste.',
-        technicalDetails: `Contrato invalido: ${contractRaw}`,
+        message: 'Não foi possível identificar o endereço do contrato configurado na rede de teste.',
+        technicalDetails: `Contrato inválido: ${contractRaw}`,
         attemptedRpcs: [],
       },
     };
@@ -265,8 +265,8 @@ export async function fetchWalletQuotaReport(
       ok: false,
       error: {
         kind: 'rpc_error',
-        message: 'Nao consegui consultar a rede Sepolia agora (simulacao de falha de rede). Isso nao significa que o saldo seja zero.',
-        technicalDetails: 'Falha simulada pelo botao de teste para validar separacao entre erro RPC e saldo zero.',
+        message: 'Não consegui consultar a rede Sepolia agora (simulação de falha de rede). Isso não significa que o saldo seja zero.',
+        technicalDetails: 'Falha simulada pelo botão de teste para validar separação entre erro RPC e saldo zero.',
         attemptedRpcs: [...SEPOLIA_PUBLIC_RPCS],
       },
     };
@@ -298,7 +298,7 @@ export async function fetchWalletQuotaReport(
     ok: false,
     error: {
       kind: 'rpc_error',
-      message: 'Nao consegui consultar os servidores publicos da Sepolia agora. O saldo NAO e zero — apenas nao foi possivel confirmar neste momento.',
+      message: 'Não consegui consultar os servidores públicos da Sepolia agora. O saldo NÃO é zero — apenas não foi possível confirmar neste momento.',
       technicalDetails: errors.join(' | '),
       attemptedRpcs: [...rpcList],
     },

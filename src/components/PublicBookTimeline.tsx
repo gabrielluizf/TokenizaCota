@@ -8,11 +8,11 @@ interface PublicBookTimelineProps {
 }
 
 const BADGE_BY_KIND: Record<TranslatedTimelineItem['kind'], string> = {
-  mint: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-  transfer_in: 'bg-petrol-light text-petrol border-petrol/20',
-  transfer_out: 'bg-slate-100 text-slate-800 border-slate-300',
-  burn: 'bg-terracotta-light text-terracotta-dark border-terracotta/30',
-  blocked: 'bg-red-50 text-red-800 border-red-200',
+  mint: 'bg-[#EBF3EE] text-[#264634] border-[#355E47]/40',
+  transfer_in: 'bg-[#EAE6DC] text-[#2C2924] border-[#2C2924]/25',
+  transfer_out: 'bg-[#EAE6DC] text-[#241F1B] border-[#2C2924]/20',
+  burn: 'bg-[#F3ECE2] text-[#6E5232] border-[#8A6943]/40',
+  blocked: 'bg-[#FBECEB] text-[#7A2922] border-[#9E3A32]/40',
 };
 
 export function PublicBookTimeline({
@@ -21,10 +21,10 @@ export function PublicBookTimeline({
   emptyMessage = 'Nenhuma movimentação registrada ainda neste recibo.',
 }: PublicBookTimelineProps) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+    <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2C2924]/15 pb-3">
         <div className="flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-petrol" aria-hidden="true" />
+          <BookOpen className="h-5 w-5 text-[#8A6943]" aria-hidden="true" />
           <h3 className="font-display text-base font-extrabold text-ink">
             Livro Público (linha do tempo verificável)
           </h3>
@@ -41,7 +41,7 @@ export function PublicBookTimeline({
           {items.map((item) => (
             <li
               key={item.id}
-              className="rounded-xl border border-slate-200/90 bg-[#FAF8F5]/60 p-3.5 transition hover:border-petrol/40"
+              className="rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED]/80 p-3.5 transition hover:border-[#8A6943]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
@@ -58,7 +58,7 @@ export function PublicBookTimeline({
               </div>
 
               <p className="mt-2 text-sm font-bold text-ink">{item.headline}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-700">{item.subline}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#47423B]">{item.subline}</p>
 
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs text-muted tabular-nums">
@@ -70,7 +70,7 @@ export function PublicBookTimeline({
                     href={item.explorerUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-petrol underline decoration-petrol/40 underline-offset-2 hover:text-petrol-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#2C2924] underline decoration-[#8A6943] underline-offset-2 hover:text-[#6E5232] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2924]"
                   >
                     <span>Ver transação original</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -79,9 +79,9 @@ export function PublicBookTimeline({
               </div>
 
               {insideMode && (
-                <div className="mt-2.5 rounded-lg border border-terracotta/25 bg-white p-2.5 font-mono text-[11px] text-slate-700">
+                <div className="mt-2.5 rounded-lg border border-[#8A6943]/30 bg-[#FAF8F3] p-2.5 font-mono text-[11px] text-[#47423B]">
                   <p>{item.technicalSummary}</p>
-                  <p className="mt-1 break-all text-slate-600">
+                  <p className="mt-1 break-all text-muted">
                     Bloco #{item.blockNumber} · Índice #{item.logIndex} · Tx: {item.txHash}
                   </p>
                 </div>

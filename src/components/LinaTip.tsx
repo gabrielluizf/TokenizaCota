@@ -23,7 +23,7 @@ export function LinaTip({ pose, title, message }: LinaTipProps) {
   return (
     <aside
       aria-label="Explicação da Lina"
-      className="flex items-center gap-3.5 rounded-2xl border border-petrol/20 bg-petrol-light/60 p-3.5"
+      className="flex items-center gap-3.5 rounded-2xl border border-[#A0805A]/35 bg-[#EAE6DC]/70 p-3.5"
     >
       <img
         src={asset.src}
@@ -34,7 +34,7 @@ export function LinaTip({ pose, title, message }: LinaTipProps) {
         className="h-16 w-16 shrink-0 object-contain"
       />
       <div className="min-w-0">
-        <p className="text-xs font-bold uppercase tracking-wider text-petrol">{title}</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-[#6E5232]">{title}</p>
         <p className="mt-0.5 text-sm leading-snug text-ink">{message}</p>
       </div>
     </aside>

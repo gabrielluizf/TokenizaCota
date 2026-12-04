@@ -4,18 +4,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#FAF8F5',
-        ink: '#0F172A',
-        muted: '#475569',
+        paper: '#F4F2ED',
+        sand: '#EAE6DC',
+        card: '#FAF8F3',
+        ink: '#241F1B',
+        charcoal: '#2C2924',
+        muted: '#5C5852',
         petrol: {
-          DEFAULT: '#0D5C63',
-          dark: '#094348',
-          light: '#E6F2F3',
+          DEFAULT: '#2C2924',
+          dark: '#1D1A17',
+          light: '#EAE6DC',
         },
         terracotta: {
-          DEFAULT: '#C85A17',
-          dark: '#A34710',
-          light: '#FDF0E8',
+          DEFAULT: '#8A6943',
+          dark: '#6E5232',
+          light: '#F3ECE2',
+        },
+        bronze: {
+          DEFAULT: '#8A6943',
+          accent: '#A0805A',
+          light: '#F3ECE2',
         },
       },
       fontFamily: {

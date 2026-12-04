@@ -12,7 +12,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col bg-[#FAF8F5] text-ink">
+      <div className="flex min-h-screen flex-col bg-[#F4F2ED] text-ink">
         <Header
           activeTab={activeTab}
           onTabChange={setActiveTab}

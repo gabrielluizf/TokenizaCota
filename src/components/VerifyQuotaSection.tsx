@@ -99,7 +99,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
   return (
     <section id="conteudo-principal" className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       {/* Cabeçalho e barra de acesso de 1 clique (Item 9.2-A d) */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol-light px-3 py-1 text-xs font-bold text-petrol">
@@ -200,7 +200,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
       {viewState.mode === 'error' && (
         <div
           role="alert"
-          className="rounded-2xl border-2 border-red-300 bg-red-50 p-6 text-red-950 shadow-sm"
+          className="rounded-2xl border-2 border-[#9E3A32]/50 bg-[#FBECEB] p-6 text-[#7A2922] shadow-sm"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-red-700" aria-hidden="true" />
@@ -246,7 +246,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
       {/* Leitura REAL ao vivo da Sepolia */}
       {viewState.mode === 'live' && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs text-emerald-950">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#355E47]/35 bg-[#EBF3EE] px-4 py-2.5 text-xs text-[#264634]">
             <span className="font-bold">
               ● Lido ao vivo da Ethereum Sepolia (Chain ID {viewState.outcome.data.chainId}) · Bloco{' '}
               {viewState.outcome.data.latestBlock.toString()}
@@ -286,7 +286,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
               />
 
               {/* Reconciliação saldo x eventos */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-4 shadow-sm">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-petrol">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   <span>Conferência: saldo do contrato × eventos</span>
@@ -304,7 +304,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
               </div>
 
               {/* Oráculo fictício com estado desatualizado testável */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-4 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink">
                     <Clock className="h-4 w-4 text-terracotta" aria-hidden="true" />
@@ -354,7 +354,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
       {/* Snapshot local explicitamente rotulado */}
       {viewState.mode === 'snapshot' && (
         <div className="space-y-6">
-          <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-950">
+          <div className="rounded-xl border border-[#836323]/40 bg-[#F7F1E1] px-4 py-2.5 text-xs font-bold text-[#5E4514]">
             ● Dados de exemplo (Snapshot local) — NÃO lidos da rede neste modo. Usado para demonstrar emissão, transferência, bloqueio e resgate mesmo sem internet ou contrato próprio.
           </div>
 
@@ -373,7 +373,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                 lastTechnicalLine={snapshot.contractAddress}
               />
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-4 shadow-sm">
                 <p className="text-xs font-bold uppercase tracking-wider text-petrol">
                   Conferência do snapshot
                 </p>

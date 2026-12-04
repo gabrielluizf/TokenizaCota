@@ -270,12 +270,12 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 type="button"
                 disabled={!unlocked}
                 onClick={() => unlocked && setStep(item.n)}
-                className={`w-full rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol sm:text-sm ${
+                className={`w-full rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2924] sm:text-sm ${
                   active
-                    ? 'border-petrol bg-petrol text-white shadow-sm'
+                    ? 'border-[#2C2924] bg-[#2C2924] text-[#F2EFE7] shadow-sm'
                     : unlocked
-                      ? 'border-slate-200 bg-white text-ink hover:border-petrol'
-                      : 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
+                      ? 'border-[#2C2924]/20 bg-[#FAF8F3] text-ink hover:border-[#8A6943]'
+                      : 'cursor-not-allowed border-[#2C2924]/10 bg-[#EAE6DC]/60 text-muted/70'
                 }`}
               >
                 {item.title}
@@ -289,7 +289,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
         {/* Coluna Esquerda: Painel interativo do passo atual */}
         <div className="space-y-5 lg:col-span-6">
           {step === 1 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-petrol">
                 Passo 1 · Nasce (Emissão)
               </p>
@@ -320,7 +320,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                       key={preset}
                       type="button"
                       onClick={() => setAmountInput(String(preset))}
-                      className="rounded-lg border border-slate-200 bg-[#FAF8F5] px-2.5 py-1.5 font-mono text-xs font-semibold text-ink hover:border-petrol"
+                      className="rounded-lg border border-[#2C2924]/20 bg-[#F4F2ED] px-2.5 py-1.5 font-mono text-xs font-semibold text-ink hover:border-[#8A6943]"
                     >
                       R$ {preset.toLocaleString('pt-BR')}
                     </button>
@@ -334,7 +334,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
               </div>
 
               {!brlValidationError && (
-                <div className="mt-4 space-y-2 rounded-xl border border-slate-200 bg-[#FAF8F5] p-4 text-sm tabular-nums">
+                <div className="mt-4 space-y-2 rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-4 text-sm tabular-nums">
                   <div className="flex justify-between">
                     <span className="text-slate-700">Valor enviado pela Marina</span>
                     <strong className="font-mono">{formatBrl(issuancePreview.grossBrlCents)}</strong>
@@ -385,7 +385,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
           )}
 
           {step === 2 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-petrol">
                 Passo 2 · Muda de mão (Transferência aprovada)
               </p>
@@ -396,7 +396,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 Lucas já concluiu a verificação de cadastro. O contrato confere isso e transfere na hora.
               </p>
 
-              <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-950">
+              <div className="mt-4 rounded-xl border border-[#355E47]/35 bg-[#EBF3EE] p-3.5 text-xs text-[#264634]">
                 <strong>Destinatário aprovado:</strong> Lucas · Carteira verificada ({LUCAS_ADDR.slice(0, 10)}...)
               </div>
 
@@ -471,7 +471,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
           )}
 
           {step === 3 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-terracotta-dark">
                 Passo 3 · Regra que barra (Segurança na prática)
               </p>
@@ -527,7 +527,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
               {blockMessage && (
                 <div
                   role="alert"
-                  className="mt-4 rounded-xl border border-red-300 bg-red-50 p-3.5 text-xs leading-relaxed text-red-900"
+                  className="mt-4 rounded-xl border border-[#9E3A32]/40 bg-[#FBECEB] p-3.5 text-xs leading-relaxed text-[#7A2922]"
                 >
                   <div className="flex items-center gap-1.5 font-bold">
                     <ShieldAlert className="h-4 w-4 text-red-700" aria-hidden="true" />
@@ -541,7 +541,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 <button
                   type="button"
                   onClick={handleTryBlockedTransfer}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-terracotta px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-terracotta-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#8A6943] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#6E5232] focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
                 >
                   <ShieldAlert className="h-4 w-4" aria-hidden="true" />
                   <span>Testar regra que barra</span>
@@ -567,7 +567,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
           )}
 
           {step === 4 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-petrol">
                 Passo 4 · É resgatada (Oráculo fictício + volta em reais)
               </p>
@@ -603,7 +603,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 })}
               </div>
 
-              <div className="mt-4 space-y-2 rounded-xl border border-slate-200 bg-[#FAF8F5] p-4 text-sm tabular-nums">
+              <div className="mt-4 space-y-2 rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-4 text-sm tabular-nums">
                 <div className="flex justify-between">
                   <span className="text-slate-700">Cotas que Marina vai resgatar</span>
                   <strong className="font-mono">{formatQuotaUnits(marinaQuotas)} cotas</strong>
@@ -629,7 +629,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
               </div>
 
               {redeemedBrlCents !== null ? (
-                <div className="mt-4 space-y-3 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-950">
+                <div className="mt-4 space-y-3 rounded-xl border border-[#355E47]/35 bg-[#EBF3EE] p-4 text-sm text-[#264634]">
                   <div className="flex items-center gap-2 font-bold">
                     <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
                     <span>Resgate concluído! Recibo arquivado como RESGATADA.</span>
