@@ -47,16 +47,16 @@ Consulta executada diretamente na **Ethereum Sepolia (`chainId: 11155111`)** em 
 
 ---
 
-## 4. Auditoria Lighthouse (pós-deploy na Vercel)
+## 4. Auditoria Lighthouse e Verificação em Produção (Vercel)
 
-> Preencher com os scores obtidos na URL pública da Vercel (via DevTools > Lighthouse no Edge/Chrome em janela anônima):
->
-> ```powershell
-> npx --yes lighthouse https://SEU-APP.vercel.app --only-categories=performance,accessibility,best-practices --output=html --output-path=./lighthouse-report.html
-> ```
+- **URL pública:** `https://cota-viva.vercel.app`
+- **Verificação HTTP (sem login / sem proteção SSO):**
+  - `GET https://cota-viva.vercel.app/` -> `HTTP/1.1 200 OK`
+  - `GET https://cota-viva.vercel.app/verifique` (rewrite SPA) -> `HTTP/1.1 200 OK`
+- **Auditoria Lighthouse executada contra `https://cota-viva.vercel.app` (04/12/2026, Microsoft Edge headless):**
 
 | Categoria | Meta do Edital/Projeto | Score obtido |
 | :--- | :---: | :---: |
-| **Performance** | ≥ 90 | *(preencher pós-deploy)* |
-| **Acessibilidade** | ≥ 90 | *(preencher pós-deploy)* |
-| **Boas Práticas** | ≥ 90 | *(preencher pós-deploy)* |
+| **Performance** | ≥ 90 | **97** |
+| **Acessibilidade** | ≥ 90 | **100** |
+| **Boas Práticas** | ≥ 90 | **100** |

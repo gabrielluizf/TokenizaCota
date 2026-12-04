@@ -2,8 +2,9 @@
 
 > **Hacklab Glina 2026 · Desafio 05 — "O que é a minha cota, afinal?"**
 >
-> Demo publicada: `https://SEU-PROJETO.vercel.app` *(preencher após deploy na Vercel)*
-> Vídeo pitch (até 3 min): `https://youtu.be/SEU-VIDEO` *(preencher após upload)*
+> - **Demo publicada (Vercel):** https://cota-viva.vercel.app
+> - **Repositório público (GitHub):** https://github.com/gabrielluizf/TokenizaCota
+> - **Vídeo pitch (até 3 min):** `https://youtu.be/SEU-VIDEO` *(preencher após subir o vídeo)*
 
 ---
 
@@ -21,7 +22,7 @@ Quem nunca investiu ouve **"cota tokenizada"** e encontra exploradores de blockc
 
 ## Prévia da interface
 
-> *(Adicionar aqui 1 print ou GIF gravado da demo publicada na Vercel antes da entrega final)*
+![Prévia da interface Cota Viva em produção](docs/preview.png)
 
 ---
 
@@ -72,7 +73,8 @@ Por padrão, a página **"Verifique sua cota"** consulta um contrato ERC-20 púb
 - **Testes unitários (`vitest`):** `7` testes passando em `src/domain/__tests__/` cobrindo o cenário base (`R$ 5.000,00 -> 98,320000 cotas`), arredondamento, resgate nos 3 cenários, tradução de 5 eventos, deduplicação, ordenação no mesmo bloco e reconciliação saldo × eventos.
 - **Verificação cruzada na Ethereum Sepolia:** saldos e logs `Transfer` das carteiras de teste conferidos diretamente contra a blockchain (bloco `12266962`) e documentados em [docs/validacao.md](docs/validacao.md).
 - **Build & Lint:** `npm run lint` e `npm run build` executados com `0` erros e `0` warnings.
-- **Teste com leigos & Lighthouse:** roteiro de 3 voluntários e tabela para registrar os scores da URL publicada na Vercel disponíveis em [docs/validacao.md](docs/validacao.md).
+- **Lighthouse em produção (`https://cota-viva.vercel.app`):** **Performance 97**, **Acessibilidade 100**, **Boas Práticas 100**.
+- **Teste com leigos:** roteiro pronto de 3 voluntários disponível em [docs/validacao.md](docs/validacao.md) para registro final antes da submissão.
 
 ## Relevância (ligação ponto a ponto com o Desafio 05)
 
