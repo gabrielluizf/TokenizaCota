@@ -57,6 +57,6 @@ Consulta executada diretamente na **Ethereum Sepolia (`chainId: 11155111`)** em 
 
 | Categoria | Meta do Edital/Projeto | Score obtido |
 | :--- | :---: | :---: |
-| **Performance** | ≥ 90 | **97** |
+| **Performance** | ≥ 90 | **98** |
 | **Acessibilidade** | ≥ 90 | **100** |
 | **Boas Práticas** | ≥ 90 | **100** |

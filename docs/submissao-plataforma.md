@@ -51,7 +51,7 @@ TESTES REALIZADOS
 - Testes unitários (Vitest): 7/7 passando em src/domain/__tests__/ (cálculos em BigInt, tradução, deduplicação, ordenação e reconciliação).
 - ESLint e Build TypeScript/Vite: 0 erros e 0 warnings.
 - Verificação cruzada Sepolia: conferência direta no bloco 12266962 e Etherscan Sepolia documentada em docs/validacao.md.
-- Lighthouse na URL publicada: Performance 97, Acessibilidade 100, Boas Práticas 100.
+- Lighthouse na URL publicada: Performance 98, Acessibilidade 100, Boas Práticas 100.
 
 DADOS FICTÍCIOS E LIMITAÇÕES
 - Cenário fictício, apenas demonstração; não é recomendação de investimento nem oferta de produto real da Glina.

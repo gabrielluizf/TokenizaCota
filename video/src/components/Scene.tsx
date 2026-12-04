@@ -12,8 +12,8 @@ const ProgressBar: React.FC = () => {
   const frame = useCurrentFrame();
   const pct = Math.min(100, (frame / TOTAL_DURATION_FRAMES) * 100);
   return (
-    <div style={{ height: 5, width: '100%', backgroundColor: '#E2E8F0' }}>
-      <div style={{ height: '100%', width: `${pct}%`, backgroundColor: THEME.colors.petrol }} />
+    <div style={{ height: 5, width: '100%', backgroundColor: THEME.colors.sand }}>
+      <div style={{ height: '100%', width: `${pct}%`, backgroundColor: THEME.colors.terracotta }} />
     </div>
   );
 };
@@ -44,8 +44,8 @@ export const Scene: React.FC<SceneProps> = ({ stepLabel, children }) => {
               width: 42,
               height: 42,
               borderRadius: 11,
-              backgroundColor: THEME.colors.petrol,
-              color: THEME.colors.white,
+              backgroundColor: THEME.colors.charcoal,
+              color: THEME.colors.buttonText,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -63,8 +63,9 @@ export const Scene: React.FC<SceneProps> = ({ stepLabel, children }) => {
 
         <div
           style={{
-            backgroundColor: THEME.colors.petrolLight,
-            color: THEME.colors.petrol,
+            backgroundColor: THEME.colors.sand,
+            color: THEME.colors.charcoal,
+            border: `1px solid ${THEME.colors.border}`,
             padding: '8px 22px',
             borderRadius: 999,
             fontSize: 20,
@@ -77,8 +78,8 @@ export const Scene: React.FC<SceneProps> = ({ stepLabel, children }) => {
         <div
           style={{
             backgroundColor: THEME.colors.amberBg,
-            border: '1px solid #F59E0B',
-            color: '#78350F',
+            border: '1px solid rgba(131, 99, 35, 0.45)',
+            color: '#5E4514',
             padding: '6px 16px',
             borderRadius: 999,
             fontSize: 15,
@@ -93,7 +94,7 @@ export const Scene: React.FC<SceneProps> = ({ stepLabel, children }) => {
 
       <div
         style={{
-          padding: `28px ${THEME.safeZone.marginX}px 218px`,
+          padding: `26px ${THEME.safeZone.marginX}px 212px`,
           height: 'calc(100% - 87px)',
           boxSizing: 'border-box',
         }}

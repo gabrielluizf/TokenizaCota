@@ -34,7 +34,9 @@ Executado em 04/12/2026 sobre o pacote do aplicativo web (`package.json`):
 | **Ícones de UI (`lucide-react`)** | Lucide Contributors | ISC |
 | **Favicon (`public/favicon.svg`)** | Autoria própria da equipe | MIT |
 | **Mascote Lina (`public/lina/*.png`)** | Kit oficial do Hacklab Glina (`hacklabglina.com`) | Uso autorizado pela Organizadora dentro do Hacklab Glina 2026 (mantendo proporções, cores originais e as 2 regras de conduta) |
+| **Paleta de cores do app e vídeo** | Inspirada na identidade visual oficial do Hacklab Glina (`identity.css`: marfim `#F4F2ED`, areia `#EAE6DC`, carvão `#2C2924`, bronze `#8A6943`) | Adaptada com contraste WCAG AA+ |
 | **Contrato (`contracts/CotaVivaToken.sol`)** | Autoria própria + `@openzeppelin/contracts` | MIT |
+| **Áudio e SFX do vídeo (`video/public/audio/`)** | Síntese local com `msedge-tts` (MIT, fora do app) + efeitos sonoros matemáticos autorais (`sfx-click.wav`, `sfx-stamp.wav`) | MIT (geração local) |
 
 ---
 

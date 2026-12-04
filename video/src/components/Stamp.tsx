@@ -5,9 +5,9 @@ import { THEME } from '../theme';
 export type StampKind = 'AGUARDANDO' | 'EMITIDA' | 'TRANSFERIDA' | 'BARRADA' | 'RESGATADA';
 
 const STYLES: Record<StampKind, { bg: string; border: string; text: string }> = {
-  AGUARDANDO: { bg: '#F1F5F9', border: '#64748B', text: '#334155' },
+  AGUARDANDO: { bg: THEME.colors.sand, border: THEME.colors.muted, text: THEME.colors.ink },
   EMITIDA: { bg: THEME.colors.emeraldBg, border: THEME.colors.emerald, text: THEME.colors.emerald },
-  TRANSFERIDA: { bg: THEME.colors.petrolLight, border: THEME.colors.petrol, text: THEME.colors.petrol },
+  TRANSFERIDA: { bg: THEME.colors.sand, border: THEME.colors.charcoal, text: THEME.colors.charcoal },
   BARRADA: { bg: THEME.colors.redBg, border: THEME.colors.red, text: THEME.colors.red },
   RESGATADA: {
     bg: THEME.colors.terracottaLight,
@@ -32,7 +32,6 @@ export const Stamp: React.FC<StampProps> = ({ label, popAtFrame = 0 }) => {
   });
 
   const palette = STYLES[label];
-  // Sempre visivel (opacity: 1) para evitar bug de selo invisivel antes do carimbo
   const scale = frame < popAtFrame ? 1 : 0.9 + s * 0.1;
 
   return (

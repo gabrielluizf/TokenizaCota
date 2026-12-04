@@ -11,7 +11,7 @@ interface CalloutProps {
 }
 
 const ACCENTS = {
-  petrol: THEME.colors.petrol,
+  petrol: THEME.colors.charcoal,
   terracotta: THEME.colors.terracotta,
   red: THEME.colors.red,
   emerald: THEME.colors.emerald,
@@ -21,7 +21,7 @@ export const Callout: React.FC<CalloutProps> = ({
   eyebrow,
   headline,
   keyValue,
-  accent = 'petrol',
+  accent = 'terracotta',
   delayFrames = 0,
 }) => {
   const frame = useCurrentFrame();
@@ -49,9 +49,9 @@ export const Callout: React.FC<CalloutProps> = ({
     >
       <div
         style={{
-          fontSize: 22,
+          fontSize: 21,
           fontWeight: 800,
-          letterSpacing: 1.4,
+          letterSpacing: 1.3,
           textTransform: 'uppercase',
           color: ACCENTS[accent],
         }}
@@ -63,7 +63,7 @@ export const Callout: React.FC<CalloutProps> = ({
         style={{
           margin: '10px 0 0',
           fontFamily: THEME.fonts.display,
-          fontSize: 44,
+          fontSize: 43,
           fontWeight: 800,
           lineHeight: 1.15,
           color: THEME.colors.ink,
@@ -81,9 +81,9 @@ export const Callout: React.FC<CalloutProps> = ({
             border: `3px solid ${ACCENTS[accent]}`,
             color: ACCENTS[accent],
             borderRadius: 16,
-            padding: '12px 24px',
+            padding: '12px 22px',
             fontFamily: THEME.fonts.mono,
-            fontSize: 40,
+            fontSize: 38,
             fontWeight: 700,
           }}
         >

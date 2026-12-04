@@ -26,8 +26,8 @@ export const Caption: React.FC = () => {
       <div
         style={{
           maxWidth: 1520,
-          backgroundColor: 'rgba(15, 23, 42, 0.94)',
-          color: THEME.colors.white,
+          backgroundColor: 'rgba(36, 31, 27, 0.94)',
+          color: THEME.colors.buttonText,
           padding: '16px 34px',
           borderRadius: 16,
           fontFamily: THEME.fonts.sans,
@@ -35,8 +35,8 @@ export const Caption: React.FC = () => {
           fontWeight: 600,
           lineHeight: 1.32,
           textAlign: 'center',
-          border: '1px solid rgba(255, 255, 255, 0.16)',
-          boxShadow: '0 12px 32px rgba(15, 23, 42, 0.28)',
+          border: '1px solid rgba(190, 153, 131, 0.35)',
+          boxShadow: '0 12px 32px rgba(36, 31, 27, 0.28)',
         }}
       >
         {active.text}

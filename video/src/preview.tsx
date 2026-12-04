@@ -61,7 +61,7 @@ export const PreviewApp: React.FC = () => {
         <Player
           ref={playerRef}
           component={CotaVivaPitch}
-          inputProps={{ hasNarrationAudio: false }}
+          inputProps={{ hasNarrationAudio: true }}
           durationInFrames={TOTAL_DURATION_FRAMES}
           compositionWidth={WIDTH}
           compositionHeight={HEIGHT}

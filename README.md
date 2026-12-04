@@ -73,7 +73,7 @@ Por padrão, a página **"Verifique sua cota"** consulta um contrato ERC-20 púb
 - **Testes unitários (`vitest`):** `7` testes passando em `src/domain/__tests__/` cobrindo o cenário base (`R$ 5.000,00 -> 98,320000 cotas`), arredondamento, resgate nos 3 cenários, tradução de 5 eventos, deduplicação, ordenação no mesmo bloco e reconciliação saldo × eventos.
 - **Verificação cruzada na Ethereum Sepolia:** saldos e logs `Transfer` das carteiras de teste conferidos diretamente contra a blockchain (bloco `12266962`) e documentados em [docs/validacao.md](docs/validacao.md).
 - **Build & Lint:** `npm run lint` e `npm run build` executados com `0` erros e `0` warnings.
-- **Lighthouse em produção (`https://cota-viva.vercel.app`):** **Performance 97**, **Acessibilidade 100**, **Boas Práticas 100**.
+- **Lighthouse em produção (`https://cota-viva.vercel.app`):** **Performance 98**, **Acessibilidade 100**, **Boas Práticas 100**.
 - **Teste com leigos:** roteiro pronto de 3 voluntários disponível em [docs/validacao.md](docs/validacao.md) para registro final antes da submissão.
 
 ## Relevância (ligação ponto a ponto com o Desafio 05)

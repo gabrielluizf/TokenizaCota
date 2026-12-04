@@ -1,26 +1,26 @@
-[00:00 - 00:10 | 1. GANCHO]
-Você já pensou em investir fora do país, mas travou quando ouviu "cota tokenizada"?
+[00:00 - 00:11 | 1. GANCHO]
+Você já pensou em investir fora do país, mas travou quando ouviu cota tokenizada? O Cota Viva mostra, em menos de três minutos, que ela é só um Recibo Vivo registrado em um Livro Público.
 
-[00:10 - 00:25 | 2. PROBLEMA + DESAFIO 05]
-Exploradores tradicionais mostram códigos técnicos que assustam quem está começando. No Desafio 05, traduzimos em português simples como a cota nasce, muda de mão e é resgatada.
+[00:11 - 00:22 | 2. PROBLEMA + DESAFIO 05]
+Exploradores tradicionais mostram códigos técnicos que assustam quem está começando. Nossa missão no Desafio zero cinco é traduzir cada movimentação em português simples.
 
-[00:25 - 00:55 | 3. DEMO - PASSO 1: NASCE]
-Na Jornada da Marina, R$ 5.000 mostram IOF (0,38%), spread (1%) e tarifa (R$ 15) antes de confirmar. Ao câmbio de R$ 5,00, os R$ 4.916 líquidos viram US$ 983,20 — ou 98,320000 cotas a US$ 10. Ao clicar em Emitir, o Recibo Vivo recebe o carimbo EMITIDA e grava a 1ª linha no Livro Público.
+[00:22 - 00:40 | 3. DEMO - PASSO 1: NASCE]
+Veja a Jornada da Marina. Ela digita cinco mil reais e vê IOF, spread e tarifa antes de confirmar. Ao câmbio de cinco reais, os quatro mil novecentos e dezesseis reais líquidos viram novecentos e oitenta e três dólares e vinte centavos, gerando noventa e oito vírgula trinta e duas cotas no Recibo Vivo.
 
-[00:55 - 01:17 | 4. DEMO - PASSO 2: MUDA DE MÃO]
-Marina transfere 30,000000 cotas para Lucas, que já tem cadastro verificado. Saldos recalculam na hora (68,320000 e 30,000000) e o Livro Público ganha o carimbo TRANSFERIDA.
+[00:40 - 00:51 | 4. DEMO - PASSO 2: MUDA DE MÃO]
+Quando Marina envia trinta cotas para Lucas, que já tem cadastro verificado, ninguém rasga o recibo anterior: o Livro Público adiciona uma nova linha e recalcula os dois saldos na hora.
 
-[01:17 - 01:37 | 5. DEMO - PASSO 3: REGRA QUE BARRA]
-Se tentarem enviar para Carlos, com cadastro pendente, a regra do próprio contrato barra. O Recibo recua intacto e explica o motivo em português simples — sem mover saldo.
+[00:51 - 01:02 | 5. DEMO - PASSO 3: REGRA QUE BARRA]
+E se tentarem enviar para Carlos, com cadastro pendente? A regra dentro do próprio contrato barra a operação antes de mover qualquer cota e explica o motivo em português simples.
 
-[01:37 - 01:55 | 6. DEMO - PASSO 4: É RESGATADA]
-No resgate, o Oráculo fictício mostra que a cota pode subir ou cair — tokenizar não garante lucro. Com a cota a US$ 9,20, Marina devolve as cotas e recebe R$ 3.127,70 líquidos na simulação.
+[01:02 - 01:16 | 6. DEMO - PASSO 4: É RESGATADA]
+Na hora de resgatar, o Oráculo fictício mostra que a cota pode subir ou cair. Se cair para nove dólares e vinte centavos, Marina devolve suas cotas, recebe o carimbo de resgatada e o valor líquido volta em reais.
 
-[01:55 - 02:15 | 7. VERIFIQUE SUA COTA (SEPOLIA + ERRO)]
-Em "Verifique sua cota", carteiras de 1 clique leem ao vivo a Ethereum Sepolia com link no Etherscan. E erro de consulta RPC aparece separado de saldo zero, com opção de tentar de novo ou ver snapshot.
+[01:16 - 01:26 | 7. VERIFIQUE SUA COTA (SEPOLIA + ERRO)]
+Na aba Verifique sua cota, botões de um clique leem ao vivo a rede de teste Sepolia com link direto para o Etherscan. E uma falha de rede aparece separada de saldo zero.
 
-[02:15 - 02:30 | 8. TOGGLE "VER POR DENTRO"]
-Por padrão, zero jargão. Quem quiser ver os bastidores liga o botão "Ver por dentro". Cada termo técnico ganha 1 frase simples — e pode ser desligado a qualquer momento.
+[01:26 - 01:35 | 8. TOGGLE "VER POR DENTRO"]
+Por padrão, zero jargão. Quem quiser ver os bastidores liga o botão Ver por dentro e lê cada termo técnico explicado em uma frase.
 
-[02:30 - 02:39 | 9. FECHAMENTO + FRONTEIRA + AVISO]
-Veja o que o registro comprova (saldo e histórico) e o que fica fora (lastro e pagamento). Cenário fictício, não é recomendação de investimento. Teste agora em cota-viva.vercel.app.
+[01:35 - 01:48 | 9. FECHAMENTO + FRONTEIRA + AVISO]
+O registro comprova posse e histórico, mas não garante lucro nem audita lastro. Cenário fictício, não é recomendação de investimento. Teste agora em cota-viva.vercel.app.

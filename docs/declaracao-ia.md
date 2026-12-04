@@ -6,8 +6,8 @@ Em cumprimento aos itens **9.2 (vii)** e **9.4** do Edital nº 01/2026 do Hackla
 
 | Ferramenta | Finalidade no projeto | Supervisão humana e validação |
 | :--- | :--- | :--- |
-| **Antigravity / Gemini (Google Deepmind)** | Apoio à estruturação do conceito visual, redação em português simples, escrita de código front-end (React/TypeScript/Tailwind), módulo de leitura Sepolia (`viem`), contrato `CotaVivaToken.sol`, suíte de testes unitários e documentação. | Todo o código foi revisado pela equipe, validado por `eslint`, `tsc -b`, `vite build`, testes unitários (`vitest`) e verificação cruzada real na rede Ethereum Sepolia. |
-| **Claude (Anthropic)** *(se utilizado em revisões/roteiro pela equipe)* | Revisão opcional de textos educativos e apoio na redação/clareza do roteiro de pitch. | Conteúdo revisado integralmente para garantir zero recomendação de investimento e aderência total ao Edital v2. |
+| **Antigravity / Gemini (Google Deepmind)** | Apoio à estruturação conceitual, redação em português simples, escrita de código front-end (React/TypeScript/Tailwind), módulo de leitura Sepolia (`viem`), contrato `CotaVivaToken.sol`, suíte de testes unitários, composição Remotion e documentação. | Todo o código foi revisado pela equipe, validado por `eslint`, `tsc -b`, `vite build`, testes unitários (`vitest`) e verificação cruzada real na rede Ethereum Sepolia. |
+| **Microsoft Edge Neural TTS (`msedge-tts` · `pt-BR-FranciscaNeural`)** | Síntese da narração em português do Brasil do vídeo pitch (`1m48s`), normalizada em `-16 LUFS` e sincronizada com legendas embutidas. | Texto de narração 100% escrito e conferido pela equipe contra o código real e os documentos do Edital. |
 
 ## 2. Declarações obrigatórias
 

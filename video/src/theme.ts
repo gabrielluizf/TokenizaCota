@@ -18,25 +18,32 @@ const monoFont = loadMono('normal', {
   ignoreTooManyRequestsWarning: true,
 });
 
+/**
+ * Paleta oficial Hacklab Glina (referencia: assets/css/identity.css)
+ * Marfim #F4F2ED, Areia #EAE6DC, Cartao #FAF8F3, Carvao #2C2924 / #241F1B, Bronze AA #8A6943 / #A0805A.
+ */
 export const THEME = {
   colors: {
-    paper: '#FAF8F5',
-    surface: '#FFFFFF',
-    ink: '#0F172A',
-    muted: '#475569',
-    border: '#CBD5E1',
-    petrol: '#0D5C63',
-    petrolDark: '#094348',
-    petrolLight: '#E6F2F3',
-    terracotta: '#C85A17',
-    terracottaDark: '#A34710',
-    terracottaLight: '#FDF0E8',
-    emerald: '#15803D',
-    emeraldBg: '#ECFDF5',
-    red: '#B91C1C',
-    redBg: '#FEF2F2',
-    amber: '#B45309',
-    amberBg: '#FEF3C7',
+    paper: '#F4F2ED',
+    sand: '#EAE6DC',
+    surface: '#FAF8F3',
+    ink: '#241F1B',
+    charcoal: '#2C2924',
+    buttonText: '#F2EFE7',
+    muted: '#5C5852',
+    border: 'rgba(44, 41, 36, 0.2)',
+    petrol: '#2C2924',
+    petrolDark: '#1D1A17',
+    petrolLight: '#EAE6DC',
+    terracotta: '#8A6943',
+    terracottaDark: '#6E5232',
+    terracottaLight: '#F3ECE2',
+    emerald: '#355E47',
+    emeraldBg: '#EBF3EE',
+    red: '#9E3A32',
+    redBg: '#FBECEB',
+    amber: '#836323',
+    amberBg: '#F7F1E1',
     white: '#FFFFFF',
   },
   fonts: {
@@ -45,8 +52,8 @@ export const THEME = {
     mono: monoFont.fontFamily,
   },
   safeZone: {
-    marginX: 96, // 5% de 1920
-    marginTop: 54, // 5% de 1080
+    marginX: 84,
+    marginTop: 48,
     captionBottom: 108, // 10% inferior de 1080
   },
 } as const;

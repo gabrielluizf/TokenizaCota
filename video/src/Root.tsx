@@ -13,7 +13,7 @@ export const RemotionRoot: React.FC = () => {
       width={WIDTH}
       height={HEIGHT}
       defaultProps={{
-        hasNarrationAudio: false,
+        hasNarrationAudio: true,
       } satisfies CotaVivaPitchProps}
       calculateMetadata={({ props }) => ({
         durationInFrames: TOTAL_DURATION_FRAMES,

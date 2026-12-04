@@ -1,19 +1,23 @@
+import { AUDIO_DURATIONS_SEC } from './audioDurations';
+
 export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 export const TRANSITION_FRAMES = 10;
 export const MAX_DURATION_FRAMES = 4950; // 2m45s (165s)
 
+const secToFrames = (sec: number, padFrames = 24) => Math.ceil(sec * FPS) + padFrames;
+
 export const SCENE_DURATIONS = {
-  hook: 300, // 0:00 - 0:10
-  problem: 450, // 0:10 - 0:25
-  step1Mint: 900, // 0:25 - 0:55
-  step2Transfer: 660, // 0:55 - 1:17
-  step3Blocked: 600, // 1:17 - 1:37
-  step4Redeem: 540, // 1:37 - 1:55
-  verifySepolia: 600, // 1:55 - 2:15
-  insideToggle: 450, // 2:15 - 2:30
-  closing: 360, // 2:30 - 2:42
+  hook: secToFrames(AUDIO_DURATIONS_SEC.hook, 24),
+  problem: secToFrames(AUDIO_DURATIONS_SEC.problem, 24),
+  step1Mint: secToFrames(AUDIO_DURATIONS_SEC.step1Mint, 24),
+  step2Transfer: secToFrames(AUDIO_DURATIONS_SEC.step2Transfer, 24),
+  step3Blocked: secToFrames(AUDIO_DURATIONS_SEC.step3Blocked, 24),
+  step4Redeem: secToFrames(AUDIO_DURATIONS_SEC.step4Redeem, 24),
+  verifySepolia: secToFrames(AUDIO_DURATIONS_SEC.verifySepolia, 24),
+  insideToggle: secToFrames(AUDIO_DURATIONS_SEC.insideToggle, 24),
+  closing: secToFrames(AUDIO_DURATIONS_SEC.closing, 60), // +2s extra para tela final legivel >= 4s
 } as const;
 
 const RAW_SUM =
@@ -29,7 +33,7 @@ const RAW_SUM =
 
 const TRANSITION_COUNT = 8;
 
-export const TOTAL_DURATION_FRAMES = RAW_SUM - TRANSITION_COUNT * TRANSITION_FRAMES; // 4780f = 2m39.3s
+export const TOTAL_DURATION_FRAMES = RAW_SUM - TRANSITION_COUNT * TRANSITION_FRAMES;
 
 if (TOTAL_DURATION_FRAMES > MAX_DURATION_FRAMES) {
   throw new Error(
