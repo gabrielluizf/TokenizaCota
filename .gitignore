@@ -1,7 +1,7 @@
 # Dependencies
 node_modules/
 contracts/node_modules/
-video/node_modules/
+video/
 
 # Build & cache
 dist/
