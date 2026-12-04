@@ -1,54 +1,44 @@
 # Conceito do Produto — **Cota Viva** (Desafio 05 · Hacklab Glina 2026)
 
-> *"Sua cota não é um código misterioso: é um **Recibo Vivo** numerado, registrado em um **Livro Público** que qualquer pessoa pode conferir."*
+> **Definição canônica:**  
+> **Cota** é a sua fatia de um investimento dividido entre várias pessoas — como um pedaço igual de um imóvel comprado em grupo. **Cota tokenizada** é essa mesma fatia registrada como um **recibo digital numerado** em um cartório público na internet, onde você mesmo confere o que é seu sem depender de ninguém.
 
 ---
 
 ## 1. Metáfora Visual Única: O Recibo Vivo no Livro Público
 
-- **Recibo Vivo:** cada cota tokenizada aparece como um documento/cartão tátil e numerado emitido para um dono. Ele nunca "some no ar": cada evento real ou simulado (emissão, transferência, bloqueio ou resgate) aplica um **carimbo datado** no recibo e adiciona uma **nova linha permanente** no **Livro Público** (a linha do tempo verificável).
-- **Conexão direta com o Edital (D-5):** a mesma metáfora do Recibo Vivo guia tanto a **Jornada da Marina** (simulação interativa passo a passo do ciclo de vida) quanto a área **"Verifique sua cota"** (leitura real de saldo e eventos de um contrato ERC-20 em rede de teste Ethereum Sepolia).
-- **Separação transparente:** um quadro fixo e simples explica o que o registro público **comprova** (quem tem quantas cotas e quando mudou de mão) e o que **fica fora da blockchain** (regras jurídicas do fundo, custódia dos ativos e confirmação bancária de pagamento).
+- **Recibo Vivo:** cada cota tokenizada aparece como um recibo tátil e numerado emitido para um titular. Cada evento real ou simulado (`EMITIDA`, `TRANSFERIDA`, `BARRADA` ou `RESGATADA`) aplica um **carimbo datado** no recibo e grava uma **nova linha permanente** no **Livro Público** (linha do tempo verificável).
+- **Arquitetura de 3 abas sem sobrecarga cognitiva:**
+  1. **Entenda em 1 min:** explica *o que é → o que você ganha → 3 passos → exemplo concreto da Marina*, com glossário clicável (`TermTooltip`) para todo termo técnico no primeiro uso e fronteira da blockchain em accordion fechado.
+  2. **Simular na prática:** fluxo guiado de 4 etapas (`1. Nasce`, `2. Muda de mão`, `3. Regra que barra`, `4. É resgatada`), exibindo apenas 1 mensagem e 1 CTA principal por etapa, com cálculos detalhados em accordions opcionais.
+  3. **Verifique sua cota:** leitura real de saldo e eventos ERC-20 na **Ethereum Sepolia** via 4 botões de 1 clique, sem login e sem MetaMask, mantendo apenas Saldo + Linha do tempo em destaque e movendo reconciliação, Oráculo e fronteira para accordions fechados.
+- **Toggle opcional `"Ver por dentro"`:** disponível nas abas interativas e **desligado por padrão**, revelando `decimals = 6`, unidades mínimas, bloco, hash e resumo em 1 frase para quem quiser investigar os bastidores técnicos.
 
 ---
 
-## 2. Personagens e Papéis
+## 2. Personagens Fictícios
 
-- **Marina (protagonista):** investidora iniciante fazendo sua primeira aplicação internacional fictícia.
-- **Lucas (destinatário aprovado):** amigo com cadastro validado, apto a receber cotas.
-- **Carlos (destinatário barrado):** perfil com verificação pendente / regra restritiva, usado para demonstrar segurança na prática.
-- **Lina (OPCIONAL — mascote oficial do Hacklab Glina):** podemos incluir os PNGs oficiais da Lina em pequenos balões explicativos ao lado da Marina (ex.: *"Você recebeu 98,32 cotas em 04/12"*), seguindo estritamente as duas regras do edital (nunca recomenda investimento e nunca inventa regras). **Ponto para sua decisão abaixo.**
-
----
-
-## 3. Roteiro das Cenas (< 3 minutos do início ao fim)
-
-1. **Abertura (< 10 segundos):** Título direto (*"Veja como uma cota nasce, muda de mão e volta em reais"*), o **Recibo Vivo** já visível na tela, aviso discreto (*"Cenário fictício, apenas demonstração. Não é recomendação de investimento."*) e dois atalhos imediatos: **Começar com a Marina** ou **Ir para "Verifique sua cota" (Sepolia)**.
-2. **Cena 1 — Nasce (Emissão):** Marina digita um valor em reais (padrão **R$ 5.000,00**). A tela mostra cada etapa sem mistério: desconto de custos fictícios → conversão em dólar → divisão pelo preço do dia no Oráculo → quantidade de cotas. Ao clicar **"Emitir cota"**, o Recibo Vivo ganha o carimbo `EMITIDA` e grava o 1º registro no Livro Público.
-3. **Cena 2 — Muda de mão (Transferência aprovada):** Marina escolhe transferir parte das cotas (padrão **30,000000 cotas**) para **Lucas (Cadastro verificado)**. O Recibo se divide visualmente, os saldos de Marina e Lucas recalculam ao vivo e o Livro Público ganha o carimbo `TRANSFERIDA`.
-4. **Cena 3 — Regra que barra (Segurança / Compliance):** Marina tenta transferir cotas para **Carlos (Cadastro pendente)**. A operação é barrada antes de acontecer; o Recibo recua intacto e exibe em português simples: *"Esta transferência não passou porque o destinatário ainda não concluiu a verificação de cadastro."*
-5. **Cena 4 — É resgatada (Resgate + Oráculo):** Marina decide resgatar suas cotas restantes e pode testar 3 preços do dia no Oráculo fictício (**Subiu US$ 10,80**, **Estável US$ 10,00**, **Caiu US$ 9,20**) — deixando claro que cota oscila e não tem retorno garantido. Ao clicar **"Resgatar"**, o Recibo recebe o carimbo `RESGATADA (ENCERRADA)` (devolvido ao endereço zero) e o valor líquido volta em reais.
-6. **Cena 5 — "Verifique sua cota" (Rede de Teste Sepolia — requisito do Edital):** Sem precisar baixar nada nem conectar carteira, o usuário clica em **carteiras de teste prontas** (ex.: *Carteira Ativa*, *Carteira Zerada*, *Carteira com Divergência / Oráculo desatualizado*, *Simular erro de rede*) ou cola qualquer endereço `0x...`. A página consulta via JSON-RPC público um contrato ERC-20 na Sepolia, traduz os eventos `Transfer` em frases humanas, reconcilia *saldo do contrato × soma dos eventos* e oferece link direto para o Etherscan Sepolia.
-7. **Toggle global "Ver por dentro" (desligado por padrão):** Um interruptor no topo revela nos recibos e na linha do tempo os bastidores técnicos (`Transfer`, `decimals = 6`, `98320000` unidades mínimas, bloco, hash e link do explorador), sempre com **1 frase de tradução** para cada termo.
+- **Marina:** investidora iniciante conduzindo a simulação (`R$ 5.000,00` → `98,320000 cotas`).
+- **Lucas:** destinatário com cadastro aprovado (`30,000000 cotas` transferidas).
+- **Carlos:** perfil com verificação pendente usado para demonstrar o bloqueio preventivo (`BARRADA`).
+- **Lina (mascote oficial do Hacklab Glina):** presente em dicas curtas em linguagem simples, respeitando as regras oficiais (explica e ensina; nunca recomenda investimentos e nunca inventa regras).
 
 ---
 
-## 4. Valores Fictícios Consistentes (`Fundo Global Fictício · GDF-DEMO`, `decimals = 6`)
+## 3. Valores Fictícios Consistentes (`Fundo Global Fictício · GDF-DEMO`, `decimals = 6`)
 
-| Etapa / Cenário | Valores padrão (editáveis ao vivo) |
+| Etapa / Cenário | Valores padrão verificados no código (`src/domain/quotaMath.ts`) |
 | :--- | :--- |
-| **Aporte inicial (Marina)** | **R$ 5.000,00** (intervalo interativo: R$ 100 a R$ 50.000) |
-| **Custos fictícios transparentes** | IOF 0,38% (`-R$ 19,00`) + Spread cambial 1,00% (`-R$ 50,00`) + Tarifa operacional (`-R$ 15,00`) = **R$ 4.916,00 líquidos** |
-| **Câmbio fictício** | **R$ 5,00 / US$ 1,00** → **US$ 983,20** |
-| **Oráculo fictício (emissão)** | **US$ 10,00 por cota** → **98,320000 cotas** (`98.320.000` unidades mínimas com `decimals = 6`) |
-| **Transferência para Lucas** | **30,000000 cotas** → Marina fica com **68,320000 cotas**; Lucas com **30,000000 cotas** |
-| **Resgate (Marina)** | 68,32 cotas × preço escolhido (`US$ 10,80` / `US$ 10,00` / `US$ 9,20`) × câmbio `R$ 5,00` menos taxa fictícia de saída `R$ 15,00` |
+| **Aporte inicial (Marina)** | **R$ 5.000,00** (intervalo aceito: R$ 100 a R$ 50.000) |
+| **Custos fictícios transparentes** | IOF 0,38% (`-R$ 19,00`) + Spread 1,00% (`-R$ 50,00`) + Tarifa fixa (`-R$ 15,00`) = **`-R$ 84,00`** → **R$ 4.916,00 líquidos** |
+| **Câmbio e Emissão** | **R$ 5,00 / US$ 1,00** → **US$ 983,20** → a **US$ 10,00/cota** = **`98,320000 cotas`** (`98.320.000` unidades mínimas) |
+| **Transferência para Lucas** | **`30,000000 cotas`** → Marina fica com **`68,320000 cotas`**; Lucas com **`30,000000 cotas`** |
+| **Regra que barra (Carlos)** | `0` cotas movidas; saldo de Marina permanece **`68,320000 cotas`** |
+| **Resgate (Oráculo US$ 9,20)** | `68,320000 cotas × US$ 9,20 = US$ 628,54 = R$ 3.142,70 - R$ 15,00 tarifa de saída` = **`R$ 3.127,70` líquidos** |
 
 ---
 
-## 5. Decisões de Design, Acessibilidade e Stack
+## 4. Identidade Visual e Acessibilidade
 
-- **Identidade visual (fintech editorial confiável):** Fundo papel quente (`#FAF8F5`), cartões branco puro (`#FFFFFF`) com borda sutil e detalhe serrilhado/carimbado de recibo, texto tinta (`#0F172A`), primária **azul-petróleo** (`#0D5C63`), acento **terracota** (`#C85A17`), estados semânticos com contraste AA+ (`#15803D` aprovado, `#B91C1C` barrado, `#B45309` alerta).
-- **Tipografia:** **Plus Jakarta Sans** (títulos), **Inter** (texto simples nível ensino fundamental) e **JetBrains Mono** (`tabular-nums` para valores e camada "Ver por dentro").
-- **Acessibilidade e Movimento:** `prefers-reduced-motion` respeitado, navegação por teclado com foco visível, `aria-live` nos recálculos e erros, sem depender apenas de cor.
-- **Stack enxuta (100% licenças permissivas, zero copyleft):** Vite + React + TypeScript + Tailwind CSS + Framer Motion + Lucide React + Vitest (deploy estático na Vercel, sem backend).
+- **Paleta oficial Hacklab Glina:** fundo marfim (`#F4F2ED`), areia (`#EAE6DC`), superfícies papel (`#FAF8F3`), carvão editorial (`#2C2924`), tinta (`#241F1B`), bronze (`#8A6943` / `#6E5232` com contraste AA ≥ 4,5:1), verde esmeralda (`#355E47`) e alerta terracota/vermelho (`#9E3A32`).
+- **Acessibilidade e Movimento:** `MotionConfig reducedMotion="user"`, contraste WCAG AA verificado via Lighthouse, foco visível em todos os controles e zero overflow horizontal no mobile (`375×812`) e desktop (`1440×900`).

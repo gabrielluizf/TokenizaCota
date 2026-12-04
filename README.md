@@ -4,19 +4,21 @@
 >
 > - **Demo publicada (Vercel):** https://cota-viva.vercel.app
 > - **Repositório público (GitHub):** https://github.com/gabrielluizf/TokenizaCota
-> - **Vídeo pitch (até 3 min):** `https://youtu.be/SEU-VIDEO` *(preencher após subir o vídeo)*
+> - **Vídeo pitch (2m09s, H.264 + AAC):** `video/out/hacklab-glina-cota-viva.mp4` *(subir link público no YouTube/Drive no campo `(iii)` da submissão)*
 
 ---
 
-## O problema e o desafio escolhido
+## O que é uma cota tokenizada? (em 2 frases)
 
-Quem nunca investiu ouve **"cota tokenizada"** e encontra exploradores de blockchain cheios de códigos hexadecimais, hashes e jargões. No **Desafio 05** do Hacklab Glina 2026, a missão é demonstrar de forma visual e interativa como uma cota nasce, muda de mão e é resgatada — e oferecer a página **"Verifique sua cota"** para o investidor conferir sozinho um contrato em rede de teste.
+> **Cota** é a sua fatia de um investimento dividido entre várias pessoas — como um pedaço igual de um imóvel comprado em grupo. **Cota tokenizada** é essa mesma fatia registrada como um **recibo digital numerado** em um cartório público na internet, onde você mesmo confere o que é seu sem depender de ninguém.
 
-## A solução em 3 linhas
+---
 
-1. O **Cota Viva** traduz a cota tokenizada como um **Recibo Vivo numerado** registrado em um **Livro Público** que qualquer pessoa entende sem termos técnicos.
-2. Na **Jornada da Marina**, o usuário simula ao vivo emissão (R$ → USD → cotas), transferência, regra que barra e resgate com Oráculo fictício e modo opcional **"Ver por dentro"**.
-3. Na aba **"Verifique sua cota"**, qualquer pessoa consulta ao vivo um contrato ERC-20 real na **Ethereum Sepolia** com botões de 1 clique, sem login e sem MetaMask.
+## A solução na ordem certa (0 jargão na primeira tela)
+
+1. **Entenda em 1 min (página inicial):** responde acima da dobra *o que é → o que você ganha → como funciona em 3 passos → exemplo concreto com a Marina*, com glossário clicável (`TermTooltip`) para termos técnicos e divulgação progressiva (`Accordion`).
+2. **Simular na prática (Jornada da Marina em 4 etapas):** você altera o valor em reais (`R$ 5.000,00`), vê taxas fictícias descontadas (`-R$ 84,00`), emite `98,320000 cotas` (`EMITIDA`), envia `30` para Lucas (`TRANSFERIDA`), testa o bloqueio para Carlos (`BARRADA`) e resgata a `US$ 9,20` (`R$ 3.127,70` líquidos — `RESGATADA`).
+3. **Verifique sua cota (Sepolia ao vivo):** consulta gratuita e sem MetaMask o contrato ERC-20 `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238` na Ethereum Sepolia com **4 botões de 1 clique**, traduz cada registro em português simples, gera link 1-clique para o Etherscan e separa **erro de rede** de **saldo zero**.
 
 ---
 
@@ -45,56 +47,38 @@ npm run build
 ```
 
 ### Contrato inteligente opcional (`contracts/`)
-Por padrão, a página **"Verifique sua cota"** consulta um contrato ERC-20 público de 6 decimais na Ethereum Sepolia (`0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`). Caso queira publicar o contrato didático próprio (`contracts/CotaVivaToken.sol`), siga [docs/deploy-contrato.md](docs/deploy-contrato.md).
+Por padrão, a página **"Verifique sua cota"** consulta o contrato público de 6 decimais na Ethereum Sepolia (`0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238`). Veja `.env.example` para sobrescrever por variáveis públicas opcionais ou siga [docs/deploy-contrato.md](docs/deploy-contrato.md) para publicar `contracts/CotaVivaToken.sol` (já endurecido com `_update()` e guards `ZeroAddress`/`ZeroAmount`).
 
 ---
 
-## Stack e decisões técnicas
+## Decisões de Arquitetura e Segurança
 
-- **Vite + React + TypeScript + Tailwind CSS + Framer Motion + Lucide React + Viem** (100% client-side, deploy estático na Vercel com `vercel.json`, sem backend e sem coleta de dados pessoais).
-- **Matemática financeira em `bigint`:** todas as conversões (`IOF 0,38%`, `spread 1,00%`, `tarifa R$ 15,00`, `câmbio R$ 5,00/USD`, `preço US$ 10,00`, `decimals = 6`) rodam com inteiros exatos em `src/domain/quotaMath.ts`.
-- **Confiabilidade na Sepolia:** fallback automático entre 4 RPCs públicos com CORS (`publicnode`, `tenderly`, `onfinality`, `1rpc`), `getLogs` em janelas de 2.000 blocos, cache em memória e separação explícita entre **saldo zero**, **erro de consulta RPC** e **snapshot local**.
-- **Suposições declaradas:** na Jornada da Marina, os custos (IOF 0,38%, spread 1,00%, taxa fixa R$ 15,00), o câmbio (R$ 5,00/US$ 1,00) e os preços do Oráculo (US$ 9,20 / US$ 10,00 / US$ 10,80) são parâmetros fictícios didáticos, já que o Edital não fixa taxas reais de um produto da Glina.
+- **100% client-side e zero coleta de dados:** Vite + React 18 + TypeScript + Tailwind CSS + Framer Motion + Viem, com deploy estático na Vercel (`vercel.json`). Nenhuma chave privada, cookie, login ou dado pessoal circula pela aplicação.
+- **Matemática financeira em `bigint`:** `IOF 0,38%`, `spread 1,00%`, `tarifa R$ 15,00`, `câmbio R$ 5,00/USD`, `preço US$ 10,00` e `decimals = 6` (`1.000.000` unidades = `1,000000 cota`) operam sem erro de ponto flutuante (`src/domain/quotaMath.ts`).
+- **Sanitização, CSP e dependências auditadas:** entradas validadas em `src/domain/validators.ts`, cabeçalhos de segurança (`Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `HSTS`) em `vercel.json`, `0` vulnerabilidades no `npm audit` da raiz e `0` dependências copyleft. Veja o relatório completo em [docs/seguranca.md](docs/seguranca.md).
 
 ---
 
-## Como a solução atende cada ponto do Edital
+## Documentação e Conformidade com o Edital
 
-- Checklist completo de conformidade: [docs/edital-checklist.md](docs/edital-checklist.md)
-- Conceito visual: [docs/conceito.md](docs/conceito.md)
-- Auditoria de licenças (zero copyleft): [docs/licencas.md](docs/licencas.md)
+- Matriz completa de conformidade: [docs/matriz-conformidade.md](docs/matriz-conformidade.md)
+- Checklist do Edital v2: [docs/edital-checklist.md](docs/edital-checklist.md)
+- Relatório de segurança: [docs/seguranca.md](docs/seguranca.md)
+- Validação técnica e testes com leigos: [docs/validacao.md](docs/validacao.md)
+- Auditoria de licenças (0 copyleft): [docs/licencas.md](docs/licencas.md)
 - Declaração de uso de IA: [docs/declaracao-ia.md](docs/declaracao-ia.md)
-- Roteiro do vídeo pitch (2m40s): [docs/roteiro-video.md](docs/roteiro-video.md)
+- Roteiro do vídeo pitch: [docs/roteiro-video.md](docs/roteiro-video.md)
+- Textos prontos para submissão: [docs/submissao-plataforma.md](docs/submissao-plataforma.md)
 
 ---
 
-## Validação
+## Limitações conhecidas
 
-- **Testes unitários (`vitest`):** `7` testes passando em `src/domain/__tests__/` cobrindo o cenário base (`R$ 5.000,00 -> 98,320000 cotas`), arredondamento, resgate nos 3 cenários, tradução de 5 eventos, deduplicação, ordenação no mesmo bloco e reconciliação saldo × eventos.
-- **Verificação cruzada na Ethereum Sepolia:** saldos e logs `Transfer` das carteiras de teste conferidos diretamente contra a blockchain (bloco `12266962`) e documentados em [docs/validacao.md](docs/validacao.md).
-- **Build & Lint:** `npm run lint` e `npm run build` executados com `0` erros e `0` warnings.
-- **Lighthouse em produção (`https://cota-viva.vercel.app`):** **Performance 98**, **Acessibilidade 100**, **Boas Práticas 100**.
-- **Teste com leigos:** roteiro pronto de 3 voluntários disponível em [docs/validacao.md](docs/validacao.md) para registro final antes da submissão.
-
-## Relevância (ligação ponto a ponto com o Desafio 05)
-
-| Requisito do guia oficial (Desafio 05) | Como foi resolvido |
-| :--- | :--- |
-| Explicar como a cota nasce, muda de mão e é resgatada | Jornada interativa da Marina em 4 passos com Recibo Vivo e recálculo ao vivo |
-| Página "Verifique sua cota" lendo saldo e eventos em testnet | Aba dedicada com 4 carteiras de 1 clique + input `0x...` via `viem` na Sepolia |
-| Tradução em português simples + link 1-clique para transação | `eventTranslator.ts` + link direto para `sepolia.etherscan.io/tx/...` |
-| Tratamento de erro RPC vs. saldo zero e reconciliação | `reconcileBalance()` + cards distintos para erro, saldo zero e snapshot |
-| Separação entre registro público e o que fica fora da blockchain | Componente `BlockchainBoundaryCard` + explicação de `decimals` e Oráculo |
-
----
-
-## Limitações e próximos passos
-
-- **Limitações atuais:** a consulta padrão na Sepolia busca eventos nos últimos `10.000` blocos recentes para manter a resposta rápida em RPCs públicos gratuitos; transações mais antigas aparecem no aviso de janela consultada e pelo link do Etherscan.
-- **Próximos passos:** indexador dedicado com histórico completo desde o bloco de gênese do contrato e deploy do `CotaVivaToken.sol` exclusivo caso a equipe opte por emitir transações personalizadas na Sepolia.
+- A consulta ao vivo na Sepolia percorre os últimos `10.000` blocos recentes (em janelas de `2.000` blocos) para manter resposta rápida em RPCs públicos gratuitos; transações mais antigas aparecem no aviso de janela consultada e no link direto do Etherscan.
+- Todos os parâmetros econômicos da Jornada da Marina (`IOF 0,38%`, `spread 1,00%`, tarifa `R$ 15,00`, câmbio `R$ 5,00/US$ 1,00` e preços do Oráculo `US$ 9,20 / 10,00 / 10,80`) são fictícios e educacionais.
 
 ---
 
 ## Aviso obrigatório de cenário fictício
 
-> **Cenário fictício, apenas demonstração. Não é recomendação de investimento.** Todos os valores, taxas, personagens e simulações exibidos neste projeto têm finalidade exclusivamente educacional no contexto do Hacklab Glina 2026. Código próprio licenciado sob **MIT** ([LICENSE](LICENSE)).
+> **Cenário fictício, apenas demonstração. Não é recomendação de investimento.** Código próprio licenciado sob **MIT** ([LICENSE](LICENSE)). Mascote Lina utilizada conforme regras oficiais do Hacklab Glina 2026.

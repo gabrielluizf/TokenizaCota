@@ -1,6 +1,6 @@
 # Guia Pronto para Submissão — Plataforma `hacklabglina.com/times` (Aba "Meu projeto")
 
-Copie e cole os **7 campos obrigatórios** abaixo (Item 9.2 do Edital) até as **23h59 de 04/12/2026** (meta recomendada: até 20h) e confirme que a plataforma exibiu o selo **"Projeto enviado"**.
+Copie e cole os **7 campos obrigatórios** abaixo (Item 9.2 do Edital) até as **23h59 de 04/12/2026** e confirme que a plataforma exibiu o selo **"Projeto enviado"**.
 
 ---
 
@@ -10,12 +10,14 @@ Copie e cole os **7 campos obrigatórios** abaixo (Item 9.2 do Edital) até as *
 ---
 
 ## (ii) Resumo do projeto
-> O Cota Viva traduz o que é uma cota tokenizada em menos de 3 minutos usando a metáfora de um Recibo Vivo numerado registrado em um Livro Público. Na Jornada da Marina, quem nunca investiu simula ao vivo o nascimento da cota (reais -> taxas fictícias -> dólar -> cotas com 6 decimais), a transferência aprovada para Lucas, uma transferência barrada por regra de compliance com explicação em português simples e o resgate com Oráculo fictício. Na aba "Verifique sua cota", qualquer pessoa consulta ao vivo saldo e eventos de um contrato ERC-20 na rede Ethereum Sepolia com botões de 1 clique (sem login e sem MetaMask), vê a linha do tempo traduzida com link direto para o Etherscan Sepolia e entende o que o registro na blockchain comprova versus o que fica fora dela.
+> Cota é a sua fatia de um investimento dividido entre várias pessoas — como um pedaço igual de um imóvel comprado em grupo. Cota tokenizada é essa mesma fatia registrada como um recibo digital numerado em um cartório público na internet, onde você mesmo confere o que é seu sem depender de ninguém.
+>
+> O Cota Viva ensina esse ciclo completo em menos de 3 minutos em três etapas: (1) "Entenda em 1 min", com analogia cotidiana e glossário clicável para iniciantes; (2) "Simular na prática", acompanhando Marina na emissão (R$ 5.000 -> 98,32 cotas), transferência para Lucas (30 cotas), bloqueio preventivo de Carlos (cadastro pendente) e resgate a US$ 9,20 (R$ 3.127,70 líquidos); e (3) "Verifique sua cota", consultando ao vivo saldo e eventos de um contrato ERC-20 na Ethereum Sepolia com 1 clique, sem login e sem MetaMask, com link direto para o Etherscan e separação explícita entre erro de rede e saldo zero.
 
 ---
 
 ## (iii) Link público para o vídeo pitch (até 3 minutos)
-`https://youtu.be/SEU-VIDEO` *(substituir após gravar seguindo `docs/roteiro-video.md` e publicar como Público ou Não listado)*
+`LINK-PUBLICO-DO-VIDEO` *(subir `video/out/hacklab-glina-cota-viva.mp4` como Público ou Não listado no YouTube/Drive e testar em aba anônima antes de enviar)*
 
 ---
 
@@ -31,27 +33,24 @@ Copie e cole os **7 campos obrigatórios** abaixo (Item 9.2 do Edital) até as *
 
 ## (vi) Detalhes do projeto (documentação técnica)
 ```text
-O QUE A SOLUÇÃO FAZ
-- Simulador interativo "Jornada da Marina": demonstra o ciclo completo de uma cota tokenizada fictícia (emissão com 6 decimais, transferência aprovada, regra de compliance que barra a operação e resgate com Oráculo fictício), além do toggle opcional "Ver por dentro" com explicação em uma frase para cada termo técnico.
-- Página "Verifique sua cota": consulta ao vivo (somente leitura, via JSON-RPC público com fallback entre 4 RPCs da Ethereum Sepolia) o contrato ERC-20 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238, reconstruindo a linha do tempo cronológica dos eventos Transfer em português simples, com link 1-clique para o Etherscan Sepolia, reconciliação saldo x eventos e separação explícita entre saldo zero e erro de rede.
+O QUE É E O QUE A SOLUÇÃO FAZ
+- Definição para leigos: cota é sua fatia de um investimento dividido em grupo; cota tokenizada é essa fatia registrada como um recibo digital numerado em um cartório público na internet para conferência direta.
+- Aba "Entenda em 1 min": explica acima da dobra o que é, o que o investidor ganha, como funciona em 3 passos e traz um exemplo numérico concreto com glossário inline (TermTooltip) e divulgação progressiva (Accordion).
+- Aba "Simular na prática" (Jornada da Marina): fluxo guiado em 4 etapas (Nasce -> Muda de mão -> Regra que barra -> É resgatada), cálculos financeiros exatos em BigInt (6 decimais) e toggle opcional "Ver por dentro" desligado por padrão.
+- Aba "Verifique sua cota" (Anexo I): leitura ao vivo via JSON-RPC público com fallback entre 4 RPCs da Ethereum Sepolia sobre o contrato 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238, traduzindo eventos Transfer para português simples com link 1-clique para o Etherscan Sepolia, reconciliação saldo × eventos e separação clara entre erro de rede e saldo zero.
 
 COMO TESTAR (ZERO LOGIN E ZERO INSTALAÇÃO)
 1. Acesse https://cota-viva.vercel.app em janela anônima.
-2. Na "Jornada da Marina", ajuste o valor (padrão R$ 5.000,00 -> 98,320000 cotas), emita o recibo, transfira para Lucas, teste o bloqueio com Carlos e faça o resgate variando o preço do Oráculo.
-3. Clique em "Verifique sua cota" e teste os 4 botões de 1 clique (Carteira ativa na Sepolia, Carteira zerada na Sepolia, Snapshot local e Simular falha de rede).
+2. Leia o resumo inicial em 5 segundos e clique nos termos pontilhados para abrir o glossário inline.
+3. Clique em "Simular na prática com a Marina" para percorrer os 4 passos (R$ 5.000 -> 98,32 cotas -> 30 para Lucas -> bloqueio de Carlos -> resgate).
+4. Clique em "Verifique sua cota" e teste os 4 botões de 1 clique (Carteira ativa na Sepolia, Carteira zerada, Snapshot local e Simular falha de rede).
 
-TECNOLOGIAS E LICENÇAS PERMISSIVAS (ZERO COPYLEFT)
-- Front-end estático: Vite + React 18 (MIT), TypeScript (Apache-2.0), Tailwind CSS (MIT), Framer Motion (MIT), Lucide React (ISC), Viem (MIT).
-- Contrato opcional incluso em contracts/CotaVivaToken.sol usando @openzeppelin/contracts (MIT) e Solidity 0.8.24.
-- Fontes: Plus Jakarta Sans, Inter e JetBrains Mono (SIL OFL 1.1).
-- Mascote Lina: utilizada conforme kit e regras oficiais do Hacklab Glina (nunca recomenda investimento e nunca inventa regras).
-- Código próprio licenciado sob MIT. Auditoria completa com license-checker em docs/licencas.md (0 dependências GPL/LGPL/AGPL).
-
-TESTES REALIZADOS
-- Testes unitários (Vitest): 7/7 passando em src/domain/__tests__/ (cálculos em BigInt, tradução, deduplicação, ordenação e reconciliação).
-- ESLint e Build TypeScript/Vite: 0 erros e 0 warnings.
-- Verificação cruzada Sepolia: conferência direta no bloco 12266962 e Etherscan Sepolia documentada em docs/validacao.md.
-- Lighthouse na URL publicada: Performance 98, Acessibilidade 100, Boas Práticas 100.
+SEGURANÇA, LICENÇAS E TESTES REALIZADOS
+- Segurança web: npm audit na raiz com 0 vulnerabilidades, sanitização contra XSS/injeção (validators.ts), CSP restritiva + X-Frame-Options + X-Content-Type-Options + HSTS em vercel.json, zero segredos no código/Git (.env.example) e contrato CotaVivaToken.sol endurecido com _update().
+- Licenças permissivas (zero copyleft): Vite + React 18 (MIT), TypeScript (Apache-2.0), Tailwind CSS (MIT), Framer Motion (MIT), Lucide React (ISC), Viem (MIT); código próprio sob licença MIT (auditoria em docs/licencas.md).
+- Testes automatizados (Vitest): 4 suítes / 13 testes passando (quotaMath, validators, eventTranslator, sepoliaReader).
+- ESLint + TypeScript/Vite build: 0 erros.
+- Teste E2E (mobile 375x812 e desktop 1440x900) e Lighthouse em produção documentados em docs/validacao.md e docs/seguranca.md.
 
 DADOS FICTÍCIOS E LIMITAÇÕES
 - Cenário fictício, apenas demonstração; não é recomendação de investimento nem oferta de produto real da Glina.
@@ -64,6 +63,7 @@ DADOS FICTÍCIOS E LIMITAÇÕES
 ## (vii) Declaração de uso de inteligência artificial
 ```text
 Declaramos que utilizamos ferramentas de inteligência artificial generativa exclusivamente como apoio ao desenvolvimento:
-1) Antigravity / Gemini (Google Deepmind): apoio à estruturação conceitual, redação em português simples, implementação da interface em React/TypeScript/Tailwind, leitor Ethereum Sepolia em Viem, contrato didático CotaVivaToken.sol, testes unitários em Vitest e documentação técnica.
-2) Todo o código, cálculos financeiros em BigInt, licenças de dependências, verificação cruzada na testnet Sepolia e build de produção foram revisados, executados e validados pela equipe. Nenhuma chave privada ou dado pessoal real foi inserido nas ferramentas ou no repositório.
+1) Antigravity / Gemini (Google Deepmind): apoio à revisão de clareza para público leigo, arquitetura em React/TypeScript/Tailwind, leitor Ethereum Sepolia em Viem, sanitização de entradas e cabeçalhos de segurança, contrato didático CotaVivaToken.sol, testes unitários em Vitest, roteiro e composição Remotion do vídeo pitch (isolada em video/).
+2) Voz neural pt-BR-FranciscaNeural (via pacote MIT msedge-tts em ambiente temporário para geração do áudio do vídeo pitch em PT-BR).
+3) Todo o código, cálculos financeiros em BigInt, auditoria de vulnerabilidades (npm audit = 0), auditoria de licenças (0 copyleft), verificação na testnet Sepolia, teste E2E e build de produção foram revisados, executados e validados pela equipe. Nenhuma chave privada ou dado pessoal real foi inserido nas ferramentas ou no repositório.
 ```
