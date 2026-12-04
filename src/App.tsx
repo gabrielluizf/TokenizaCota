@@ -6,31 +6,48 @@ import { MarinaJourney } from './components/MarinaJourney';
 import { VerifyQuotaSection } from './components/VerifyQuotaSection';
 import { Footer } from './components/Footer';
 
+function getInitialTab(): ActiveTab {
+  if (typeof window !== 'undefined' && window.location.pathname === '/verifique') {
+    return 'verify';
+  }
+  return 'learn';
+}
+
 export function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('journey');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(getInitialTab);
   const [insideMode, setInsideMode] = useState<boolean>(false);
+
+  function handleSelectTab(nextTab: ActiveTab) {
+    setActiveTab(nextTab);
+    if (nextTab === 'learn') {
+      setInsideMode(false);
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-[#F4F2ED] text-ink">
         <Header
           activeTab={activeTab}
-          onTabChange={setActiveTab}
+          onTabChange={handleSelectTab}
           insideMode={insideMode}
           onToggleInsideMode={() => setInsideMode((v) => !v)}
         />
 
-        <main className="flex-1">
-          <Hero onSelectTab={setActiveTab} />
+        <main id="conteudo-principal" className="flex-1">
+          {activeTab === 'learn' && <Hero onSelectTab={handleSelectTab} />}
 
-          {activeTab === 'journey' ? (
+          {activeTab === 'journey' && (
             <MarinaJourney
               insideMode={insideMode}
-              onGoToVerify={() => setActiveTab('verify')}
+              onGoToVerify={() => handleSelectTab('verify')}
             />
-          ) : (
-            <VerifyQuotaSection insideMode={insideMode} />
           )}
+
+          {activeTab === 'verify' && <VerifyQuotaSection insideMode={insideMode} />}
         </main>
 
         <Footer />

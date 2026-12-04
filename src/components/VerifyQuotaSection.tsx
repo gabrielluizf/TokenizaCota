@@ -23,6 +23,9 @@ import {
   buildMarinaSnapshotReport,
 } from '../domain/mockData';
 import { shortenAddress } from '../domain/eventTranslator';
+import { sanitizeWalletAddress } from '../domain/validators';
+import { Accordion } from './Accordion';
+import { TermTooltip } from './TermTooltip';
 import { LiveReceiptCard } from './LiveReceiptCard';
 import { PublicBookTimeline } from './PublicBookTimeline';
 import { BlockchainBoundaryCard } from './BlockchainBoundaryCard';
@@ -43,7 +46,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
   const [activePresetId, setActivePresetId] = useState<WalletPreset['id']>('active');
   const [viewState, setViewState] = useState<ViewState>({
     mode: 'loading',
-    label: 'Consultando contrato na Ethereum Sepolia...',
+    label: 'Consultando contrato na rede de teste Sepolia...',
   });
   const [staleOracleTest, setStaleOracleTest] = useState<boolean>(false);
 
@@ -97,19 +100,22 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
   const snapshot = buildMarinaSnapshotReport();
 
   return (
-    <section id="conteudo-principal" className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      {/* Cabeçalho e barra de acesso de 1 clique (Item 9.2-A d) */}
+    <section className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      {/* Cabeçalho direto + acesso 1 clique */}
       <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol-light px-3 py-1 text-xs font-bold text-petrol">
-              Anexo I · Página “Verifique sua cota” (somente leitura, sem MetaMask)
+              Anexo I · Somente leitura, sem cadastro e sem MetaMask
             </span>
-            <h2 className="mt-2 font-display text-2xl font-extrabold text-ink sm:text-3xl">
-              Confira sozinho na rede de teste Sepolia
-            </h2>
-            <p className="mt-1 max-w-3xl text-sm text-slate-700">
-              Escolha uma carteira de teste pronta com 1 clique ou cole qualquer endereço da Sepolia. O sistema lê saldo e eventos direto do contrato e traduz para português simples.
+            <h1 className="mt-2 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+              Verifique sua cota na rede pública
+            </h1>
+            <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-[#47423B]">
+              Escolha uma carteira pronta na{' '}
+              <TermTooltip termKey="sepolia">rede de teste Sepolia</TermTooltip> ou cole um
+              endereço 0x. Traduzimos os registros para português simples e mostramos o link do{' '}
+              <TermTooltip termKey="etherscan">Etherscan</TermTooltip>.
             </p>
           </div>
 
@@ -117,9 +123,9 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
             href={`${SEPOLIA_EXPLORER_BASE}/address/${DEFAULT_SEPOLIA_CONTRACT}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-[#FAF8F5] px-3.5 py-2 text-xs font-bold text-petrol hover:border-petrol"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#2C2924]/20 bg-[#F4F2ED] px-3.5 py-2 text-xs font-bold text-[#2C2924] hover:border-[#8A6943]"
           >
-            <span>Contrato na Sepolia ({shortenAddress(DEFAULT_SEPOLIA_CONTRACT)})</span>
+            <span>Contrato ({shortenAddress(DEFAULT_SEPOLIA_CONTRACT)})</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -127,7 +133,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
         {/* Botões de 1 clique */}
         <div className="mt-5">
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted">
-            Carteiras de teste prontas (1 clique, sem login):
+            Carteiras prontas para testar (1 clique):
           </p>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
             {WALLET_PRESETS.map((preset) => {
@@ -137,22 +143,22 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                   key={preset.id}
                   type="button"
                   onClick={() => handlePresetClick(preset)}
-                  className={`rounded-xl border p-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol ${
+                  className={`rounded-xl border p-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2924] ${
                     selected
-                      ? 'border-petrol bg-petrol-light/70 ring-1 ring-petrol'
-                      : 'border-slate-200 bg-[#FAF8F5]/60 hover:border-petrol/60'
+                      ? 'border-[#2C2924] bg-[#EAE6DC] ring-1 ring-[#2C2924]'
+                      : 'border-[#2C2924]/15 bg-[#F4F2ED]/70 hover:border-[#8A6943]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-1.5 text-xs font-bold text-ink">
-                      <Wallet className="h-3.5 w-3.5 text-petrol" aria-hidden="true" />
+                      <Wallet className="h-3.5 w-3.5 text-[#8A6943]" aria-hidden="true" />
                       {preset.label}
                     </span>
-                    <span className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-petrol">
+                    <span className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2C2924]">
                       {preset.badge}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] leading-snug text-slate-700">
+                  <p className="mt-1 text-[11px] leading-snug text-[#47423B]">
                     {preset.description}
                   </p>
                 </button>
@@ -161,7 +167,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
           </div>
         </div>
 
-        {/* Campo manual de endereço */}
+        {/* Campo manual de endereço com sanitização */}
         <form onSubmit={handleFormSubmit} className="mt-4 flex flex-col gap-2 sm:flex-row">
           <label htmlFor="sepolia-wallet-input" className="sr-only">
             Endereço da carteira na Ethereum Sepolia
@@ -170,9 +176,9 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
             id="sepolia-wallet-input"
             type="text"
             value={addressInput}
-            onChange={(e) => setAddressInput(e.target.value)}
+            onChange={(e) => setAddressInput(sanitizeWalletAddress(e.target.value))}
             placeholder="Cole um endereço 0x... da Ethereum Sepolia"
-            className="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs text-ink sm:text-sm focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/20"
+            className="flex-1 rounded-xl border border-[#2C2924]/25 bg-white px-3.5 py-2.5 font-mono text-xs text-ink sm:text-sm focus:border-[#2C2924] focus:outline-none focus:ring-2 focus:ring-[#2C2924]/20"
           />
           <button
             type="submit"
@@ -189,9 +195,9 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
         <div
           role="status"
           aria-live="polite"
-          className="flex items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-10 text-sm font-semibold text-petrol"
+          className="flex items-center justify-center gap-3 rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-10 text-sm font-semibold text-ink"
         >
-          <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+          <Loader2 className="h-5 w-5 animate-spin text-[#8A6943]" aria-hidden="true" />
           <span>{viewState.label}</span>
         </div>
       )}
@@ -203,20 +209,20 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
           className="rounded-2xl border-2 border-[#9E3A32]/50 bg-[#FBECEB] p-6 text-[#7A2922] shadow-sm"
         >
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-red-700" aria-hidden="true" />
+            <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-[#9E3A32]" aria-hidden="true" />
             <div className="min-w-0 flex-1">
-              <span className="inline-block rounded bg-red-100 px-2 py-0.5 font-mono text-xs font-bold text-red-800">
+              <span className="inline-block rounded bg-white/80 px-2 py-0.5 font-mono text-xs font-bold text-[#9E3A32]">
                 {viewState.outcome.error.kind === 'invalid_address'
                   ? 'ENDEREÇO INVÁLIDO'
                   : 'ERRO DE CONSULTA RPC (NÃO É SALDO ZERO)'}
               </span>
-              <h3 className="mt-2 font-display text-lg font-extrabold">
+              <h2 className="mt-2 font-display text-lg font-extrabold">
                 Não foi possível concluir a leitura agora
-              </h3>
+              </h2>
               <p className="mt-1 text-sm leading-relaxed">{viewState.outcome.error.message}</p>
 
               {insideMode && (
-                <p className="mt-2 break-all rounded-lg bg-white/80 p-2.5 font-mono text-[11px] text-red-900">
+                <p className="mt-2 break-all rounded-lg bg-white/80 p-2.5 font-mono text-[11px] text-[#7A2922]">
                   Detalhes técnicos: {viewState.outcome.error.technicalDetails}
                 </p>
               )}
@@ -225,7 +231,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                 <button
                   type="button"
                   onClick={handleRetryFresh}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-red-700 px-4 py-2 text-xs font-bold text-white hover:bg-red-800"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#9E3A32] px-4 py-2 text-xs font-bold text-white hover:bg-[#7A2922]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Tentar novamente na Sepolia</span>
@@ -233,9 +239,9 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                 <button
                   type="button"
                   onClick={() => handlePresetClick(WALLET_PRESETS[2])}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-red-300 bg-white px-4 py-2 text-xs font-bold text-red-900 hover:bg-red-100"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#9E3A32]/40 bg-white px-4 py-2 text-xs font-bold text-[#7A2922] hover:bg-[#FAF8F3]"
                 >
-                  <span>Abrir snapshot local (dados de exemplo)</span>
+                  <span>Abrir exemplo local da Marina</span>
                 </button>
               </div>
             </div>
@@ -256,21 +262,22 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
               href={`${SEPOLIA_EXPLORER_BASE}/token/${viewState.outcome.data.contractAddress}?a=${viewState.outcome.data.walletAddress}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-bold text-emerald-900 underline"
+              className="inline-flex items-center gap-1 font-bold text-[#264634] underline"
             >
-              <span>Conferir esta carteira no Etherscan Sepolia</span>
+              <span>Conferir no Etherscan Sepolia</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
 
           {viewState.outcome.data.missingMetadataWarning && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-medium text-amber-950">
+            <div className="rounded-xl border border-[#836323]/40 bg-[#F7F1E1] px-4 py-2.5 text-xs font-medium text-[#5E4514]">
               Aviso de metadado: {viewState.outcome.data.missingMetadataWarning}
             </div>
           )}
 
+          {/* Foco principal: Saldo (Recibo Vivo) + Linha do Tempo */}
           <div className="grid items-start gap-6 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-5">
+            <div className="space-y-4 lg:col-span-5">
               <LiveReceiptCard
                 receiptCode={`SEPOLIA-${viewState.outcome.data.tokenSymbol}`}
                 ownerName={`Carteira consultada (${shortenAddress(viewState.outcome.data.walletAddress)})`}
@@ -285,51 +292,73 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                 lastTechnicalLine={`RPC ativo: ${viewState.outcome.data.rpcUsed} · Contrato: ${viewState.outcome.data.contractAddress}`}
               />
 
-              {/* Reconciliação saldo x eventos */}
-              <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-4 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-petrol">
+              <LinaTip
+                pose="explicando"
+                title="Lina lembra"
+                message="Saldo zero e falha de conexão nunca se misturam: quando há erro de rede, um alerta vermelho explica."
+              />
+            </div>
+
+            <div className="lg:col-span-7">
+              <PublicBookTimeline
+                items={viewState.outcome.data.timeline}
+                insideMode={insideMode}
+                emptyMessage="Esta carteira tem saldo zero e nenhuma movimentação nos blocos recentes — ou seja, não houve erro de rede."
+              />
+            </div>
+          </div>
+
+          {/* Detalhes avancados escondidos por padrao em accordions */}
+          <div className="space-y-3">
+            <Accordion
+              title="Conferência: saldo do contrato × histórico de eventos"
+              subtitle={viewState.outcome.data.reconciliation.headline}
+            >
+              <div className="space-y-2 text-xs">
+                <div className="flex items-center gap-2 font-bold text-[#264634]">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  <span>Conferência: saldo do contrato × eventos</span>
+                  <span>{viewState.outcome.data.reconciliation.headline}</span>
                 </div>
-                <p className="mt-1.5 text-sm font-bold text-ink">
-                  {viewState.outcome.data.reconciliation.headline}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-slate-700">
+                <p className="leading-relaxed text-[#47423B]">
                   {viewState.outcome.data.reconciliation.explanation}
                 </p>
-                <p className="mt-2 font-mono text-[11px] text-muted">
+                <p className="font-mono text-[11px] text-muted">
                   Janela consultada: blocos {viewState.outcome.data.scannedFromBlock.toString()} até{' '}
                   {viewState.outcome.data.latestBlock.toString()}
                 </p>
               </div>
+            </Accordion>
 
-              {/* Oráculo fictício com estado desatualizado testável */}
-              <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-4 shadow-sm">
+            <Accordion
+              title="Oráculo fictício de preço diário e alerta de atraso"
+              subtitle="Referência fictícia: US$ 10,00 / cota (04/12/2026)"
+            >
+              <div className="space-y-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink">
-                    <Clock className="h-4 w-4 text-terracotta" aria-hidden="true" />
-                    <span>Oráculo fictício de valor diário</span>
+                  <div className="flex items-center gap-1.5 font-bold text-ink">
+                    <Clock className="h-4 w-4 text-[#8A6943]" aria-hidden="true" />
+                    <span>Simulação de atraso do oráculo</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setStaleOracleTest((v) => !v)}
-                    className="rounded-lg border border-slate-200 bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-bold text-ink hover:border-petrol"
+                    className="rounded-lg border border-[#2C2924]/20 bg-[#F4F2ED] px-2.5 py-1 text-[11px] font-bold text-ink hover:border-[#8A6943]"
                   >
                     {staleOracleTest ? 'Voltar para atualizado' : 'Simular preço desatualizado'}
                   </button>
                 </div>
 
                 {staleOracleTest ? (
-                  <div className="mt-2.5 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+                  <div className="rounded-xl border border-[#836323]/40 bg-[#F7F1E1] p-3 text-[#5E4514]">
                     <strong>Alerta: preço do Oráculo desatualizado (há 38 horas).</strong> O valor estimado em reais pode estar defasado. Preço publicado não comprova lastro.
                   </div>
                 ) : (
-                  <p className="mt-2 text-xs text-slate-700">
+                  <p className="text-[#47423B]">
                     Referência atual (fictícia): <strong>US$ 10,00 / cota</strong> · Atualizado em 04/12/2026. Preço publicado não constitui prova de lastro.
                   </p>
                 )}
 
-                <ul className="mt-2.5 space-y-1 border-t border-slate-100 pt-2 text-[11px] text-muted">
+                <ul className="space-y-1 border-t border-[#2C2924]/10 pt-2 text-[11px] text-muted">
                   {ORACLE_HISTORY_SAMPLE.map((row) => (
                     <li key={row.date} className="flex justify-between font-mono">
                       <span>{row.date}</span>
@@ -338,15 +367,14 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                   ))}
                 </ul>
               </div>
-            </div>
+            </Accordion>
 
-            <div className="lg:col-span-7">
-              <PublicBookTimeline
-                items={viewState.outcome.data.timeline}
-                insideMode={insideMode}
-                emptyMessage="Esta carteira tem saldo zero e nenhuma movimentação nos blocos recentes consultados — ou seja, não houve erro de rede, ela realmente não tem eventos aqui."
-              />
-            </div>
+            <Accordion
+              title="O que o registro na blockchain prova (e o que NÃO prova)"
+              subtitle="Separação transparente entre prova técnica e lastro real"
+            >
+              <BlockchainBoundaryCard embedded />
+            </Accordion>
           </div>
         </div>
       )}
@@ -355,7 +383,7 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
       {viewState.mode === 'snapshot' && (
         <div className="space-y-6">
           <div className="rounded-xl border border-[#836323]/40 bg-[#F7F1E1] px-4 py-2.5 text-xs font-bold text-[#5E4514]">
-            ● Dados de exemplo (Snapshot local) — NÃO lidos da rede neste modo. Usado para demonstrar emissão, transferência, bloqueio e resgate mesmo sem internet ou contrato próprio.
+            ● Dados de exemplo (Snapshot local) — NÃO lidos da rede neste modo. Mostra emissão, transferência, bloqueio e resgate com segurança.
           </div>
 
           <div className="grid items-start gap-6 lg:grid-cols-12">
@@ -373,29 +401,29 @@ export function VerifyQuotaSection({ insideMode }: VerifyQuotaSectionProps) {
                 lastTechnicalLine={snapshot.contractAddress}
               />
 
-              <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-4 shadow-sm">
-                <p className="text-xs font-bold uppercase tracking-wider text-petrol">
-                  Conferência do snapshot
+              <Accordion
+                title="Conferência do snapshot"
+                subtitle={snapshot.reconciliationHeadline}
+              >
+                <p className="text-xs leading-relaxed text-[#47423B]">
+                  {snapshot.reconciliationExplanation}
                 </p>
-                <p className="mt-1 text-sm font-bold text-ink">{snapshot.reconciliationHeadline}</p>
-                <p className="mt-1 text-xs text-slate-700">{snapshot.reconciliationExplanation}</p>
-              </div>
+              </Accordion>
             </div>
 
             <div className="lg:col-span-7">
               <PublicBookTimeline items={snapshot.timeline} insideMode={insideMode} />
             </div>
           </div>
+
+          <Accordion
+            title="O que o registro na blockchain prova (e o que NÃO prova)"
+            subtitle="Separação transparente entre prova técnica e lastro real"
+          >
+            <BlockchainBoundaryCard embedded />
+          </Accordion>
         </div>
       )}
-
-      <LinaTip
-        pose="explicando"
-        title="Lina lembra"
-        message="Saldo zero e erro de rede são coisas diferentes: se o servidor falhar, a tela avisa com clareza em vez de dizer que você tem zero cotas."
-      />
-
-      <BlockchainBoundaryCard />
     </section>
   );
 }

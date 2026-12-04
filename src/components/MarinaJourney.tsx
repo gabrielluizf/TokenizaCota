@@ -20,6 +20,7 @@ import {
   formatUsd,
   validateBrlAmountCents,
 } from '../domain/quotaMath';
+import { sanitizeNumericString } from '../domain/validators';
 import {
   ChainEvent,
   TranslatedTimelineItem,
@@ -27,6 +28,8 @@ import {
   translateEvent,
 } from '../domain/eventTranslator';
 import { GLOSSARY_ONE_LINERS, ORACLE_SCENARIOS } from '../domain/mockData';
+import { Accordion } from './Accordion';
+import { TermTooltip } from './TermTooltip';
 import { LiveReceiptCard, ReceiptStamp } from './LiveReceiptCard';
 import { PublicBookTimeline } from './PublicBookTimeline';
 import { LinaTip } from './LinaTip';
@@ -187,9 +190,9 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
     setShakeKey((k) => k + 1);
     setBlockMessage(
       blockRule === 'kyc_pending'
-        ? 'Esta transferência não passou porque Carlos ainda não concluiu a verificação de cadastro. O contrato protegeu as cotas e nada saiu da carteira da Marina.'
+        ? 'Esta transferência não passou porque Carlos ainda não concluiu a verificação de cadastro. Nenhuma cota saiu da carteira da Marina.'
         : blockRule === 'jurisdiction'
-          ? 'Esta transferência não passou porque a carteira de destino está marcada com restrição de jurisdição nesta regra fictícia.'
+          ? 'Esta transferência não passou porque a carteira de destino tem restrição de jurisdição nesta regra fictícia.'
           : 'Esta transferência não passou porque o valor pedido é maior que o saldo disponível da Marina.',
     );
 
@@ -222,6 +225,8 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
     setStep(1);
     setAmountInput('5000');
     setTransferCotasInput('30');
+    setBlockRule('kyc_pending');
+    setOracleId('up');
     setMarinaQuotas(0n);
     setLucasQuotas(0n);
     setInvestedBrlCents(0n);
@@ -232,29 +237,35 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
     setLastTechLine(undefined);
   }
 
+  const totalFeesBrl =
+    issuancePreview.iofBrlCents + issuancePreview.spreadBrlCents + issuancePreview.fixedFeeBrlCents;
+
   return (
-    <section id="conteudo-principal" className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-petrol-light px-3 py-1 text-xs font-bold text-petrol">
-            Simulação guiada · Personagem Marina
+            Simulação guiada · Passo {step} de 4
           </span>
-          <h2 className="mt-2 font-display text-2xl font-extrabold text-ink sm:text-3xl">
-            Acompanhe o ciclo completo da cota
-          </h2>
+          <h1 className="mt-2 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+            Simule na prática com a Marina
+          </h1>
+          <p className="mt-1 text-sm text-[#47423B]">
+            Um passo por vez para ver a cota nascer, mudar de mão, ser protegida e voltar em reais.
+          </p>
         </div>
 
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink hover:border-petrol focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#2C2924]/20 bg-[#FAF8F3] px-3.5 py-2 text-xs font-bold text-ink hover:border-[#8A6943] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2C2924]"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Reiniciar simulação</span>
+          <span>Reiniciar</span>
         </button>
       </div>
 
-      {/* Barra de passos acessível */}
+      {/* Stepper em 4 etapas */}
       <ol className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Etapas do ciclo da cota">
         {[
           { n: 1 as JourneyStep, title: '1. Nasce' },
@@ -286,18 +297,18 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
       </ol>
 
       <div className="grid items-start gap-6 lg:grid-cols-12">
-        {/* Coluna Esquerda: Painel interativo do passo atual */}
+        {/* Coluna Esquerda: apenas a etapa atual */}
         <div className="space-y-5 lg:col-span-6">
           {step === 1 && (
             <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-petrol">
-                Passo 1 · Nasce (Emissão)
+                Passo 1 · Nasce
               </p>
-              <h3 className="mt-1 font-display text-xl font-extrabold text-ink">
-                Marina envia reais para criar sua primeira cota
-              </h3>
-              <p className="mt-1.5 text-sm text-slate-700">
-                Digite quanto Marina quer simular. Todos os custos fictícios aparecem antes de emitir o recibo.
+              <h2 className="mt-1 font-display text-xl font-extrabold text-ink">
+                Marina envia reais para criar seu recibo
+              </h2>
+              <p className="mt-1.5 text-sm text-[#47423B]">
+                Escolha o valor fictício. Depois das taxas, cada US$ 10,00 viram 1 cota no recibo.
               </p>
 
               <div className="mt-4">
@@ -307,13 +318,11 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 <div className="mt-1.5 flex flex-wrap items-center gap-2">
                   <input
                     id="brl-input"
-                    type="number"
-                    min={100}
-                    max={50000}
-                    step={50}
+                    type="text"
+                    inputMode="decimal"
                     value={amountInput}
-                    onChange={(e) => setAmountInput(e.target.value)}
-                    className="w-44 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-base font-bold text-ink tabular-nums focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/20"
+                    onChange={(e) => setAmountInput(sanitizeNumericString(e.target.value))}
+                    className="w-40 rounded-xl border border-[#2C2924]/25 bg-white px-3.5 py-2.5 font-mono text-base font-bold text-ink tabular-nums focus:border-[#2C2924] focus:outline-none focus:ring-2 focus:ring-[#2C2924]/20"
                   />
                   {[500, 5000, 15000].map((preset) => (
                     <button
@@ -327,40 +336,58 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                   ))}
                 </div>
                 {brlValidationError && (
-                  <p className="mt-2 text-xs font-semibold text-red-700" role="alert">
+                  <p className="mt-2 text-xs font-semibold text-[#9E3A32]" role="alert">
                     {brlValidationError}
                   </p>
                 )}
               </div>
 
               {!brlValidationError && (
-                <div className="mt-4 space-y-2 rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-4 text-sm tabular-nums">
-                  <div className="flex justify-between">
-                    <span className="text-slate-700">Valor enviado pela Marina</span>
-                    <strong className="font-mono">{formatBrl(issuancePreview.grossBrlCents)}</strong>
+                <div className="mt-4 space-y-3">
+                  <div className="rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-4 tabular-nums">
+                    <div className="flex items-center justify-between text-xs text-muted">
+                      <span>Taxas fictícias descontadas antes</span>
+                      <span className="font-mono">-{formatBrl(totalFeesBrl)}</span>
+                    </div>
+                    <div className="mt-2 flex items-baseline justify-between border-t border-[#2C2924]/10 pt-2">
+                      <span className="text-sm font-bold text-ink">Cotas que vão nascer</span>
+                      <strong className="font-mono text-lg text-[#264634]">
+                        {formatQuotaUnits(issuancePreview.quotasRaw)} cotas
+                      </strong>
+                    </div>
                   </div>
-                  <div className="flex justify-between text-xs text-muted">
-                    <span>(-) IOF fictício (0,38%)</span>
-                    <span className="font-mono">-{formatBrl(issuancePreview.iofBrlCents)}</span>
-                  </div>
-                  <div className="flex justify-between text-xs text-muted">
-                    <span>(-) Spread cambial fictício (1,00%)</span>
-                    <span className="font-mono">-{formatBrl(issuancePreview.spreadBrlCents)}</span>
-                  </div>
-                  <div className="flex justify-between text-xs text-muted">
-                    <span>(-) Tarifa operacional fixa</span>
-                    <span className="font-mono">-{formatBrl(issuancePreview.fixedFeeBrlCents)}</span>
-                  </div>
-                  <div className="flex justify-between border-t border-slate-200 pt-2">
-                    <span className="font-semibold text-ink">(=) Líquido convertido (câmbio R$ 5,00)</span>
-                    <strong className="font-mono text-petrol">{formatUsd(issuancePreview.usdCents)}</strong>
-                  </div>
-                  <div className="flex justify-between border-t border-dashed border-slate-300 pt-2">
-                    <span className="font-bold text-ink">Cotas emitidas (preço US$ 10,00/cota)</span>
-                    <strong className="font-mono text-base text-petrol">
-                      {formatQuotaUnits(issuancePreview.quotasRaw)} cotas
-                    </strong>
-                  </div>
+
+                  <Accordion
+                    title="Ver detalhamento de taxas e câmbio"
+                    subtitle="IOF, spread, tarifa fixa e conversão em dólar"
+                  >
+                    <div className="space-y-2 text-xs tabular-nums">
+                      <div className="flex justify-between">
+                        <span className="text-[#47423B]">Valor enviado</span>
+                        <strong className="font-mono">{formatBrl(issuancePreview.grossBrlCents)}</strong>
+                      </div>
+                      <div className="flex justify-between text-muted">
+                        <span>
+                          (-) <TermTooltip termKey="iof">IOF fictício</TermTooltip> (0,38%)
+                        </span>
+                        <span className="font-mono">-{formatBrl(issuancePreview.iofBrlCents)}</span>
+                      </div>
+                      <div className="flex justify-between text-muted">
+                        <span>
+                          (-) <TermTooltip termKey="spread">Spread cambial</TermTooltip> (1,00%)
+                        </span>
+                        <span className="font-mono">-{formatBrl(issuancePreview.spreadBrlCents)}</span>
+                      </div>
+                      <div className="flex justify-between text-muted">
+                        <span>(-) Tarifa operacional fixa</span>
+                        <span className="font-mono">-{formatBrl(issuancePreview.fixedFeeBrlCents)}</span>
+                      </div>
+                      <div className="flex justify-between border-t border-[#2C2924]/10 pt-2 font-semibold text-ink">
+                        <span>(=) Líquido convertido (câmbio R$ 5,00)</span>
+                        <span className="font-mono">{formatUsd(issuancePreview.usdCents)}</span>
+                      </div>
+                    </div>
+                  </Accordion>
                 </div>
               )}
 
@@ -378,7 +405,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 <LinaTip
                   pose="ola"
                   title="Lina explica"
-                  message="Uma cota é como uma fatia de um bolo inteiro. Aqui, cada R$ 50 líquidos (US$ 10) viram 1,000000 cota registrada no recibo."
+                  message="Pense na cota como uma fatia de um imóvel em grupo: aqui, cada R$ 50 líquidos (US$ 10) viram 1 cota no seu recibo."
                 />
               </div>
             </div>
@@ -387,45 +414,44 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
           {step === 2 && (
             <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-petrol">
-                Passo 2 · Muda de mão (Transferência aprovada)
+                Passo 2 · Muda de mão
               </p>
-              <h3 className="mt-1 font-display text-xl font-extrabold text-ink">
-                Marina transfere parte das cotas para Lucas
-              </h3>
-              <p className="mt-1.5 text-sm text-slate-700">
-                Lucas já concluiu a verificação de cadastro. O contrato confere isso e transfere na hora.
+              <h2 className="mt-1 font-display text-xl font-extrabold text-ink">
+                Marina envia parte das cotas para Lucas
+              </h2>
+              <p className="mt-1.5 text-sm text-[#47423B]">
+                Lucas já está aprovado. O <TermTooltip termKey="contrato">contrato</TermTooltip> confere e transfere na hora.
               </p>
 
-              <div className="mt-4 rounded-xl border border-[#355E47]/35 bg-[#EBF3EE] p-3.5 text-xs text-[#264634]">
-                <strong>Destinatário aprovado:</strong> Lucas · Carteira verificada ({LUCAS_ADDR.slice(0, 10)}...)
+              <div className="mt-4 rounded-xl border border-[#355E47]/35 bg-[#EBF3EE] p-3 text-xs text-[#264634]">
+                <strong>Destinatário aprovado:</strong> Lucas · <TermTooltip termKey="carteira">Carteira</TermTooltip> verificada ({LUCAS_ADDR.slice(0, 10)}...)
               </div>
 
               <div className="mt-4">
                 <label htmlFor="transfer-input" className="block text-xs font-bold text-ink">
                   Quantas cotas transferir para Lucas?
                 </label>
-                <div className="mt-1.5 flex items-center gap-2">
+                <div className="mt-1.5 flex items-center gap-3">
                   <input
                     id="transfer-input"
-                    type="number"
-                    min={1}
-                    step={1}
+                    type="text"
+                    inputMode="decimal"
                     value={transferCotasInput}
-                    onChange={(e) => setTransferCotasInput(e.target.value)}
-                    className="w-40 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-base font-bold text-ink tabular-nums focus:border-petrol focus:outline-none focus:ring-2 focus:ring-petrol/20"
+                    onChange={(e) => setTransferCotasInput(sanitizeNumericString(e.target.value))}
+                    className="w-36 rounded-xl border border-[#2C2924]/25 bg-white px-3.5 py-2.5 font-mono text-base font-bold text-ink tabular-nums focus:border-[#2C2924] focus:outline-none focus:ring-2 focus:ring-[#2C2924]/20"
                   />
                   <span className="text-xs text-muted tabular-nums">
                     Disponível: {formatQuotaUnits(marinaQuotas)} cotas
                   </span>
                 </div>
                 {transferValidationError && (
-                  <p className="mt-2 text-xs font-semibold text-red-700" role="alert">
+                  <p className="mt-2 text-xs font-semibold text-[#9E3A32]" role="alert">
                     {transferValidationError}
                   </p>
                 )}
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-[#FAF8F5] p-3.5 text-xs tabular-nums">
+              <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-3.5 text-xs tabular-nums">
                 <div>
                   <p className="text-muted">Saldo da Marina</p>
                   <p className="mt-0.5 font-mono text-sm font-bold text-ink">
@@ -440,23 +466,23 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  disabled={Boolean(transferValidationError)}
-                  onClick={handleTransferToLucas}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-petrol px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-petrol-dark disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol"
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Transferir para Lucas</span>
-                </button>
+              <button
+                type="button"
+                disabled={Boolean(transferValidationError)}
+                onClick={handleTransferToLucas}
+                className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-petrol px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-petrol-dark disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span>Transferir para Lucas</span>
+              </button>
+
+              <div className="mt-3 text-center">
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-ink hover:border-petrol"
+                  className="text-xs font-bold text-muted underline decoration-[#8A6943]/60 underline-offset-4 hover:text-ink"
                 >
-                  <span>Ir para Passo 3</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Pular para testar bloqueio no Passo 3 →
                 </button>
               </div>
 
@@ -464,7 +490,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 <LinaTip
                   pose="explicando"
                   title="Lina explica"
-                  message="Quando a cota muda de mão, ninguém rasga o recibo antigo: o Livro Público apenas adiciona uma nova linha mostrando o novo dono."
+                  message="Ninguém rasga o recibo antigo: o Livro Público apenas grava uma nova linha mostrando o novo dono."
                 />
               </div>
             </div>
@@ -473,56 +499,23 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
           {step === 3 && (
             <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-terracotta-dark">
-                Passo 3 · Regra que barra (Segurança na prática)
+                Passo 3 · Regra que barra
               </p>
-              <h3 className="mt-1 font-display text-xl font-extrabold text-ink">
-                E se tentarem enviar para alguém sem cadastro aprovado?
-              </h3>
-              <p className="mt-1.5 text-sm text-slate-700">
-                As regras ficam dentro do próprio contrato. Escolha um bloqueio para ver como o sistema barra e explica sem jargão.
+              <h2 className="mt-1 font-display text-xl font-extrabold text-ink">
+                E se tentarem enviar para quem não pode receber?
+              </h2>
+              <p className="mt-1.5 text-sm text-[#47423B]">
+                Carlos ainda não concluiu o cadastro. Veja como o próprio contrato impede o envio antes de mover saldo.
               </p>
 
-              <fieldset className="mt-4 space-y-2">
-                <legend className="text-xs font-bold text-ink">Escolha o cenário de bloqueio:</legend>
-                {[
-                  {
-                    id: 'kyc_pending' as BlockRuleChoice,
-                    label: 'Carlos · Cadastro ainda pendente',
-                    desc: 'Carlos não enviou os documentos de verificação.',
-                  },
-                  {
-                    id: 'jurisdiction' as BlockRuleChoice,
-                    label: 'Jurisdição não habilitada',
-                    desc: 'Carteira marcada com restrição de país/regra neste cenário.',
-                  },
-                  {
-                    id: 'insufficient_balance' as BlockRuleChoice,
-                    label: 'Tentativa acima do saldo',
-                    desc: 'Tenta enviar 10 cotas a mais do que Marina possui.',
-                  },
-                ].map((opt) => (
-                  <label
-                    key={opt.id}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 text-sm transition ${
-                      blockRule === opt.id
-                        ? 'border-terracotta bg-terracotta-light/60'
-                        : 'border-slate-200 bg-[#FAF8F5]/50 hover:border-slate-300'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="block-rule"
-                      checked={blockRule === opt.id}
-                      onChange={() => setBlockRule(opt.id)}
-                      className="mt-1 accent-[#C85A17]"
-                    />
-                    <span>
-                      <strong className="block text-ink">{opt.label}</strong>
-                      <span className="text-xs text-slate-700">{opt.desc}</span>
-                    </span>
-                  </label>
-                ))}
-              </fieldset>
+              <div className="mt-4 rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-3.5 text-xs text-ink">
+                <strong>Cenário selecionado:</strong>{' '}
+                {blockRule === 'kyc_pending'
+                  ? 'Carlos · Cadastro ainda pendente'
+                  : blockRule === 'jurisdiction'
+                    ? 'Jurisdição não habilitada'
+                    : 'Tentativa acima do saldo da Marina'}
+              </div>
 
               {blockMessage && (
                 <div
@@ -530,37 +523,102 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                   className="mt-4 rounded-xl border border-[#9E3A32]/40 bg-[#FBECEB] p-3.5 text-xs leading-relaxed text-[#7A2922]"
                 >
                   <div className="flex items-center gap-1.5 font-bold">
-                    <ShieldAlert className="h-4 w-4 text-red-700" aria-hidden="true" />
-                    <span>Transferência barrada com sucesso</span>
+                    <ShieldAlert className="h-4 w-4 text-[#9E3A32]" aria-hidden="true" />
+                    <span>Transferência barrada com segurança</span>
                   </div>
                   <p className="mt-1">{blockMessage}</p>
                 </div>
               )}
 
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleTryBlockedTransfer}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#8A6943] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#6E5232] focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
-                >
-                  <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                  <span>Testar regra que barra</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setStep(4)}
-                  className="inline-flex items-center gap-1 rounded-xl bg-petrol px-4 py-3 text-sm font-bold text-white hover:bg-petrol-dark"
-                >
-                  <span>Ir para Resgate</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+              <div className="mt-4">
+                <Accordion title="Testar outro motivo de bloqueio" subtitle="Opcional: jurisdição ou saldo insuficiente">
+                  <fieldset className="space-y-2">
+                    <legend className="sr-only">Escolha o cenário de bloqueio</legend>
+                    {[
+                      {
+                        id: 'kyc_pending' as BlockRuleChoice,
+                        label: 'Carlos · Cadastro ainda pendente',
+                        desc: 'Carlos não enviou os documentos de verificação.',
+                      },
+                      {
+                        id: 'jurisdiction' as BlockRuleChoice,
+                        label: 'Jurisdição não habilitada',
+                        desc: 'Carteira marcada com restrição de regra neste cenário.',
+                      },
+                      {
+                        id: 'insufficient_balance' as BlockRuleChoice,
+                        label: 'Tentativa acima do saldo',
+                        desc: 'Tenta enviar 10 cotas a mais do que Marina possui.',
+                      },
+                    ].map((opt) => (
+                      <label
+                        key={opt.id}
+                        className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#2C2924]/15 bg-[#FAF8F3] p-2.5 text-xs"
+                      >
+                        <input
+                          type="radio"
+                          name="block-rule"
+                          checked={blockRule === opt.id}
+                          onChange={() => setBlockRule(opt.id)}
+                          className="mt-0.5 accent-[#8A6943]"
+                        />
+                        <span>
+                          <strong className="block text-ink">{opt.label}</strong>
+                          <span className="text-[#47423B]">{opt.desc}</span>
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                </Accordion>
               </div>
+
+              {!blockMessage ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleTryBlockedTransfer}
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#8A6943] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#6E5232] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A6943]"
+                  >
+                    <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                    <span>Testar bloqueio com Carlos</span>
+                  </button>
+                  <div className="mt-3 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setStep(4)}
+                      className="text-xs font-bold text-muted underline decoration-[#8A6943]/60 underline-offset-4 hover:text-ink"
+                    >
+                      Ir direto para o Resgate (Passo 4) →
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setStep(4)}
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-petrol px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-petrol-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol"
+                  >
+                    <span>Ir para o Passo 4: Resgate</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <div className="mt-3 text-center">
+                    <button
+                      type="button"
+                      onClick={handleTryBlockedTransfer}
+                      className="text-xs font-bold text-[#6E5232] underline decoration-[#8A6943]/60 underline-offset-4 hover:text-ink"
+                    >
+                      Testar este bloqueio novamente
+                    </button>
+                  </div>
+                </>
+              )}
 
               <div className="mt-4">
                 <LinaTip
                   pose="alerta"
                   title="Lina explica"
-                  message="Bloquear antes da transferência protege as duas pontas. E, quando não sei uma regra específica, eu aviso para conferir nos documentos oficiais."
+                  message="Bloquear antes da transferência protege quem envia e quem recebe — sem mover um centavo."
                 />
               </div>
             </div>
@@ -569,13 +627,13 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
           {step === 4 && (
             <div className="rounded-2xl border border-[#2C2924]/15 bg-[#FAF8F3] p-5 shadow-sm sm:p-6">
               <p className="text-xs font-bold uppercase tracking-wider text-petrol">
-                Passo 4 · É resgatada (Oráculo fictício + volta em reais)
+                Passo 4 · É resgatada
               </p>
-              <h3 className="mt-1 font-display text-xl font-extrabold text-ink">
-                Marina devolve suas cotas e recebe de volta em reais
-              </h3>
-              <p className="mt-1.5 text-sm text-slate-700">
-                O valor da cota muda conforme os ativos e o câmbio. Teste os três cenários do Oráculo fictício antes de resgatar.
+              <h2 className="mt-1 font-display text-xl font-extrabold text-ink">
+                Marina devolve as cotas e recebe em reais
+              </h2>
+              <p className="mt-1.5 text-sm text-[#47423B]">
+                Escolha o preço fictício no <TermTooltip termKey="oraculo">oráculo</TermTooltip> para ver que a cota pode subir ou cair.
               </p>
 
               <div className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -589,12 +647,12 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                       className={`rounded-xl border p-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-petrol ${
                         selected
                           ? 'border-petrol bg-petrol-light/70 ring-1 ring-petrol'
-                          : 'border-slate-200 bg-[#FAF8F5]/60 hover:border-slate-300'
+                          : 'border-[#2C2924]/15 bg-[#F4F2ED]/70 hover:border-[#8A6943]'
                       }`}
                     >
                       <div className="flex items-center gap-1 text-xs font-bold text-ink">
-                        {sc.id === 'up' && <TrendingUp className="h-3.5 w-3.5 text-emerald-700" />}
-                        {sc.id === 'down' && <TrendingDown className="h-3.5 w-3.5 text-red-700" />}
+                        {sc.id === 'up' && <TrendingUp className="h-3.5 w-3.5 text-[#355E47]" aria-hidden="true" />}
+                        {sc.id === 'down' && <TrendingDown className="h-3.5 w-3.5 text-[#9E3A32]" aria-hidden="true" />}
                         <span>{sc.label}</span>
                       </div>
                       <p className="mt-1 text-[11px] font-medium text-muted">{sc.tag}</p>
@@ -603,44 +661,54 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 })}
               </div>
 
-              <div className="mt-4 space-y-2 rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-4 text-sm tabular-nums">
-                <div className="flex justify-between">
-                  <span className="text-slate-700">Cotas que Marina vai resgatar</span>
-                  <strong className="font-mono">{formatQuotaUnits(marinaQuotas)} cotas</strong>
+              <div className="mt-4 space-y-3">
+                <div className="rounded-xl border border-[#2C2924]/15 bg-[#F4F2ED] p-4 tabular-nums">
+                  <div className="flex items-center justify-between text-xs text-muted">
+                    <span>Cotas para devolver</span>
+                    <span className="font-mono">{formatQuotaUnits(marinaQuotas)} cotas</span>
+                  </div>
+                  <div className="mt-2 flex items-baseline justify-between border-t border-[#2C2924]/10 pt-2">
+                    <span className="text-sm font-bold text-ink">Valor líquido de volta</span>
+                    <strong className="font-mono text-lg text-[#264634]">
+                      {formatBrl(redeemedBrlCents ?? redemptionPreview.netBrlCents)}
+                    </strong>
+                  </div>
                 </div>
-                <div className="flex justify-between text-xs text-muted">
-                  <span>Valor bruto em dólar ({selectedOracle.label})</span>
-                  <span className="font-mono">{formatUsd(redemptionPreview.grossUsdCents)}</span>
-                </div>
-                <div className="flex justify-between text-xs text-muted">
-                  <span>Convertido para reais (câmbio R$ 5,00)</span>
-                  <span className="font-mono">{formatBrl(redemptionPreview.grossBrlCents)}</span>
-                </div>
-                <div className="flex justify-between text-xs text-muted">
-                  <span>(-) Tarifa fictícia de saída</span>
-                  <span className="font-mono">-{formatBrl(redemptionPreview.exitFeeBrlCents)}</span>
-                </div>
-                <div className="flex justify-between border-t border-slate-200 pt-2">
-                  <span className="font-bold text-ink">(=) Valor líquido de volta para Marina</span>
-                  <strong className="font-mono text-base text-petrol">
-                    {formatBrl(redeemedBrlCents ?? redemptionPreview.netBrlCents)}
-                  </strong>
-                </div>
+
+                <Accordion
+                  title="Ver cálculo completo do resgate"
+                  subtitle="Valor em dólar, câmbio R$ 5,00 e tarifa fictícia de saída"
+                >
+                  <div className="space-y-2 text-xs tabular-nums">
+                    <div className="flex justify-between text-muted">
+                      <span>Valor bruto em dólar ({selectedOracle.label})</span>
+                      <span className="font-mono">{formatUsd(redemptionPreview.grossUsdCents)}</span>
+                    </div>
+                    <div className="flex justify-between text-muted">
+                      <span>Convertido para reais (câmbio R$ 5,00)</span>
+                      <span className="font-mono">{formatBrl(redemptionPreview.grossBrlCents)}</span>
+                    </div>
+                    <div className="flex justify-between text-muted">
+                      <span>(-) Tarifa fictícia de saída</span>
+                      <span className="font-mono">-{formatBrl(redemptionPreview.exitFeeBrlCents)}</span>
+                    </div>
+                  </div>
+                </Accordion>
               </div>
 
               {redeemedBrlCents !== null ? (
-                <div className="mt-4 space-y-3 rounded-xl border border-[#355E47]/35 bg-[#EBF3EE] p-4 text-sm text-[#264634]">
+                <div className="mt-5 space-y-3 rounded-xl border border-[#355E47]/35 bg-[#EBF3EE] p-4 text-sm text-[#264634]">
                   <div className="flex items-center gap-2 font-bold">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                    <span>Resgate concluído! Recibo arquivado como RESGATADA.</span>
+                    <CheckCircle2 className="h-4 w-4 text-[#355E47]" aria-hidden="true" />
+                    <span>Resgate concluído! Recibo marcado como RESGATADA.</span>
                   </div>
                   <p className="text-xs leading-relaxed">
-                    Marina recebeu <strong>{formatBrl(redeemedBrlCents)}</strong> na simulação e a devolução ficou gravada no Livro Público. Agora confira dados reais na rede de teste!
+                    Marina recebeu <strong>{formatBrl(redeemedBrlCents)}</strong> na simulação. Agora confira um contrato real na rede de teste!
                   </p>
                   <button
                     type="button"
                     onClick={onGoToVerify}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-petrol px-4 py-2.5 text-sm font-bold text-white hover:bg-petrol-dark"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-petrol px-4 py-3 text-sm font-bold text-white hover:bg-petrol-dark"
                   >
                     <span>Ir para “Verifique sua cota” na Sepolia</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -661,22 +729,22 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
                 <LinaTip
                   pose={redeemedBrlCents !== null ? 'comemorando' : 'explicando'}
                   title="Lina explica"
-                  message="Tokenizar ajuda a conferir cada passo em um registro público, mas não garante lucro: o preço da cota pode subir ou cair."
+                  message="O recibo garante transparência do histórico, mas o valor da cota oscila conforme os ativos."
                 />
               </div>
             </div>
           )}
 
           {insideMode && (
-            <div className="rounded-2xl border border-terracotta/30 bg-white p-5 shadow-sm">
-              <h4 className="font-display text-sm font-extrabold text-terracotta-dark">
+            <div className="rounded-2xl border border-[#8A6943]/35 bg-[#FAF8F3] p-5 shadow-sm">
+              <h3 className="font-display text-sm font-extrabold text-[#6E5232]">
                 Glossário em 1 frase (Ver por dentro)
-              </h4>
+              </h3>
               <dl className="mt-3 space-y-2.5 text-xs">
                 {GLOSSARY_ONE_LINERS.map((g) => (
-                  <div key={g.term} className="border-b border-slate-100 pb-2 last:border-none last:pb-0">
+                  <div key={g.term} className="border-b border-[#2C2924]/10 pb-2 last:border-none last:pb-0">
                     <dt className="font-bold text-ink">{g.term}</dt>
-                    <dd className="mt-0.5 text-slate-700">{g.explanation}</dd>
+                    <dd className="mt-0.5 text-[#47423B]">{g.explanation}</dd>
                   </div>
                 ))}
               </dl>
@@ -707,7 +775,7 @@ export function MarinaJourney({ insideMode, onGoToVerify }: MarinaJourneyProps) 
           <PublicBookTimeline
             items={timelineItems}
             insideMode={insideMode}
-            emptyMessage="Clique em “Emitir Recibo Vivo para Marina” no Passo 1 para gravar a primeira linha no Livro Público."
+            emptyMessage="Emita o recibo no Passo 1 para gravar a primeira linha no Livro Público."
           />
         </div>
       </div>
