@@ -1,26 +1,55 @@
-[00:00 - 00:11 | 1. GANCHO]
-Você já pensou em investir fora do país, mas travou quando ouviu cota tokenizada? O Cota Viva mostra, em menos de três minutos, que ela é só um Recibo Vivo registrado em um Livro Público.
+[CENA 1 — O QUE É COTA TOKENIZADA]
+Você já ouviu falar em cota tokenizada e achou complicado?
+[pausa 480ms]
+Pense em um imóvel comprado por várias pessoas, onde cada pedaço igual é uma cota.
+[pausa 420ms]
+A cota tokenizada é essa mesma fatia, registrada como um recibo digital em um cartório público na internet.
 
-[00:11 - 00:22 | 2. PROBLEMA + DESAFIO 05]
-Exploradores tradicionais mostram códigos técnicos que assustam quem está começando. Nossa missão no Desafio zero cinco é traduzir cada movimentação em português simples.
+[CENA 2 — O QUE VOCÊ GANHA]
+E o que você ganha com isso?
+[pausa 460ms]
+Primeiro, você mesmo confere o que tem, sem depender de ninguém.
+[pausa 360ms]
+Segundo, regras automáticas protegem antes de qualquer erro, sem prometer lucro garantido.
 
-[00:22 - 00:40 | 3. DEMO - PASSO 1: NASCE]
-Veja a Jornada da Marina. Ela digita cinco mil reais e vê IOF, spread e tarifa antes de confirmar. Ao câmbio de cinco reais, os quatro mil novecentos e dezesseis reais líquidos viram novecentos e oitenta e três dólares e vinte centavos, gerando noventa e oito vírgula trinta e duas cotas no Recibo Vivo.
+[CENA 3 — EXEMPLO MARINA: PASSO 1 (NASCE)]
+Veja o exemplo com a Marina, em três passos simples.
+[pausa 420ms]
+No passo um, a cota nasce. Ela simula cinco mil reais e vê as taxas fictícias antes de confirmar.
+[pausa 380ms]
+O líquido vira dólares e cria noventa e oito vírgula trinta e duas cotas no Recibo Vivo.
 
-[00:40 - 00:51 | 4. DEMO - PASSO 2: MUDA DE MÃO]
-Quando Marina envia trinta cotas para Lucas, que já tem cadastro verificado, ninguém rasga o recibo anterior: o Livro Público adiciona uma nova linha e recalcula os dois saldos na hora.
+[CENA 4 — PASSO 2 (MUDA DE MÃO)]
+No passo dois, a cota muda de mão.
+[pausa 380ms]
+Marina envia trinta cotas para o Lucas, que já tem cadastro aprovado.
+[pausa 380ms]
+Ninguém rasga o recibo antigo: o sistema apenas grava uma nova linha e atualiza os saldos.
 
-[00:51 - 01:02 | 5. DEMO - PASSO 3: REGRA QUE BARRA]
-E se tentarem enviar para Carlos, com cadastro pendente? A regra dentro do próprio contrato barra a operação antes de mover qualquer cota e explica o motivo em português simples.
+[CENA 5 — REGRA QUE BARRA]
+Mas e se tentarem enviar para o Carlos, que ainda não terminou o cadastro?
+[pausa 480ms]
+A regra dentro do contrato barra a operação antes de mover um centavo.
+[pausa 360ms]
+E explica o motivo na tela em português simples.
 
-[01:02 - 01:16 | 6. DEMO - PASSO 4: É RESGATADA]
-Na hora de resgatar, o Oráculo fictício mostra que a cota pode subir ou cair. Se cair para nove dólares e vinte centavos, Marina devolve suas cotas, recebe o carimbo de resgatada e o valor líquido volta em reais.
+[CENA 6 — PASSO 3 (É RESGATADA)]
+No passo três, a cota é resgatada.
+[pausa 380ms]
+O valor do dia pode subir ou cair conforme os ativos.
+[pausa 360ms]
+Se cair para nove dólares e vinte centavos, Marina devolve suas cotas e recebe três mil cento e vinte e sete reais e setenta centavos líquidos.
 
-[01:16 - 01:26 | 7. VERIFIQUE SUA COTA (SEPOLIA + ERRO)]
-Na aba Verifique sua cota, botões de um clique leem ao vivo a rede de teste Sepolia com link direto para o Etherscan. E uma falha de rede aparece separada de saldo zero.
+[CENA 7 — VERIFIQUE SUA COTA (SEPOLIA)]
+Para provar fora da simulação, criamos a aba Verifique sua cota.
+[pausa 400ms]
+Com um clique e sem instalar nada, ela lê um contrato real na rede de teste Sepolia.
+[pausa 380ms]
+Traduz cada registro para português simples, traz o link no Etherscan e separa erro de rede de saldo zero.
 
-[01:26 - 01:35 | 8. TOGGLE "VER POR DENTRO"]
-Por padrão, zero jargão. Quem quiser ver os bastidores liga o botão Ver por dentro e lê cada termo técnico explicado em uma frase.
-
-[01:35 - 01:48 | 9. FECHAMENTO + FRONTEIRA + AVISO]
-O registro comprova posse e histórico, mas não garante lucro nem audita lastro. Cenário fictício, não é recomendação de investimento. Teste agora em cota-viva.vercel.app.
+[CENA 8 — FRONTEIRA E ENCERRAMENTO]
+O registro público comprova posse e histórico, mas não garante lucro nem audita o lastro.
+[pausa 460ms]
+Tudo aqui é cenário fictício, não é recomendação de investimento.
+[pausa 420ms]
+Teste agora em cota traço viva ponto vercel ponto app.
