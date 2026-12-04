@@ -1,0 +1,23 @@
+[00:00 - 00:15 | GANCHO]
+Quando alguem ouve "cota tokenizada", costuma pensar em codigo complicado ou ate em golpe. O Cota Viva mostra, em menos de tres minutos, que uma cota e so um Recibo Vivo registrado em um Livro Publico que voce mesmo confere.
+
+[00:15 - 00:30 | PROBLEMA]
+Exploradores de blockchain foram feitos para programadores. Quem esta comecando nao sabe como a cota nasce, muda de mao ou volta em reais. Nossa solucao traduz tudo isso em portugues simples, sem jargao.
+
+[00:30 - 01:00 | ETAPA 1 - NASCE]
+Conheca a Marina, investidora iniciante. Ela simula cinco mil reais, ve exatamente quanto custa cada etapa ate virar dolar, e emite seu recibo de noventa e oito virgula trinta e duas cotas. O Livro Publico carimba e registra a criacao na hora.
+
+[01:00 - 01:25 | ETAPA 2 - MUDA DE MAO]
+Quando Marina envia trinta cotas para Lucas, que ja tem cadastro aprovado, ninguem rasga o recibo anterior: o Livro Publico adiciona uma nova linha e atualiza os dois saldos automaticamente.
+
+[01:25 - 01:50 | ETAPA 3 - REGRA QUE BARRA + VER POR DENTRO]
+E se tentarem enviar para quem ainda nao concluiu o cadastro? O proprio contrato barra a operacao antes de mover um centavo e explica o motivo em portugues simples. E quem quiser ver os bastidores liga o modo "Ver por dentro".
+
+[01:50 - 02:10 | ETAPA 4 - E RESGATADA]
+Na hora de resgatar, Marina testa o preco do dia no Oraculo — mostrando com transparencia que o valor pode subir ou cair — devolve as cotas e recebe o valor liquido em reais.
+
+[02:10 - 02:30 | VERIFIQUE SUA COTA NA SEPOLIA]
+Na aba "Verifique sua cota", qualquer pessoa testa carteiras reais na rede Sepolia com um clique, confere a transacao no Etherscan e ve o que a blockchain realmente comprova — separando saldo zero de erro de rede.
+
+[02:30 - 02:40 | FECHAMENTO]
+Esse e o Cota Viva: financas internacionais mais claras, acessiveis e seguras para quem nunca investiu. Obrigado!

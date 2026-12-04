@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+contracts/node_modules/
+video/node_modules/
+
+# Build & cache
+dist/
+dist-ssr/
+.vite/
+contracts/artifacts/
+contracts/cache/
+video/out/
+.vercel/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+contracts/.env
+contracts/.env.*
+!contracts/.env.example
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
