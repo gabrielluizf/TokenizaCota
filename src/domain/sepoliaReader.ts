@@ -8,6 +8,7 @@ import {
   reconcileBalance,
   translateEvent,
 } from './eventTranslator';
+import { isSafeAddress, sanitizeWalletAddress } from './validators';
 
 export const SEPOLIA_CHAIN_ID = 11155111;
 export const SEPOLIA_EXPLORER_BASE = 'https://sepolia.etherscan.io';
@@ -231,8 +232,8 @@ export async function fetchWalletQuotaReport(
   rawWalletAddress: string,
   options: FetchOptions = {},
 ): Promise<SepoliaFetchOutcome> {
-  const trimmed = rawWalletAddress.trim();
-  if (!isAddress(trimmed)) {
+  const trimmed = sanitizeWalletAddress(rawWalletAddress);
+  if (!isSafeAddress(trimmed) || !isAddress(trimmed)) {
     return {
       ok: false,
       error: {
@@ -244,8 +245,8 @@ export async function fetchWalletQuotaReport(
     };
   }
 
-  const contractRaw = (options.contractAddress ?? DEFAULT_SEPOLIA_CONTRACT).trim();
-  if (!isAddress(contractRaw)) {
+  const contractRaw = sanitizeWalletAddress(options.contractAddress ?? DEFAULT_SEPOLIA_CONTRACT);
+  if (!isSafeAddress(contractRaw) || !isAddress(contractRaw)) {
     return {
       ok: false,
       error: {

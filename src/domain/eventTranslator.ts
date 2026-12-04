@@ -1,4 +1,5 @@
 import { formatQuotaUnits, formatRawUnits } from './quotaMath';
+import { buildSafeExplorerTxUrl } from './validators';
 
 export const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
 
@@ -126,9 +127,7 @@ export function translateEvent(
   const rawUnitsFormatted = formatRawUnits(event.amountRaw);
   const unitLabel = event.amountRaw === 10n ** BigInt(decimals) ? unitSingular : unitPlural;
   const dateLabel = formatDatePtBr(event.timestampSec);
-  const explorerUrl = event.txHash.startsWith('0x') && event.txHash.length === 66
-    ? `${explorerBaseUrl}/tx/${event.txHash}`
-    : undefined;
+  const explorerUrl = buildSafeExplorerTxUrl(event.txHash, explorerBaseUrl);
 
   if (kind === 'mint') {
     return {

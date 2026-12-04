@@ -6,10 +6,17 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom'],
-          motion: ['framer-motion', 'lucide-react'],
-          viem: ['viem'],
+        manualChunks(id) {
+          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+            return 'react'
+          }
+          if (id.includes('node_modules/framer-motion/') || id.includes('node_modules/lucide-react/')) {
+            return 'motion'
+          }
+          if (id.includes('node_modules/viem/')) {
+            return 'viem'
+          }
+          return undefined
         },
       },
     },

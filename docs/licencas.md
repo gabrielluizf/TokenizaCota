@@ -22,7 +22,7 @@ Executado em 04/12/2026 sobre o pacote do aplicativo web (`package.json`):
 | `eventemitter3`, `js-tokens`, `loose-envify`, `scheduler` | MIT | Conforme |
 
 - **Total de dependências copyleft (GPL / LGPL / AGPL):** **0**.
-- **Dependências de desenvolvimento (`devDependencies`):** auditadas via `npx license-checker --summary` (`235` MIT, `18` Apache-2.0, `16` ISC, `6` BSD-2-Clause, `2` BSD-3-Clause, `2` BlueOak-1.0.0, `1` Python-2.0, `1` CC-BY-4.0, `1` 0BSD) — **0 pacotes copyleft**.
+- **Dependências totais (`node_modules` após `npm audit fix`):** `194` MIT, `19` Apache-2.0, `13` ISC, `6` BSD-2-Clause, `2` BSD-3-Clause, `2` BlueOak-1.0.0, `2` MPL-2.0 (permissiva por arquivo, pacote de build `lightningcss`/`@tailwindcss`), `1` Python-2.0, `1` CC-BY-4.0, `1` 0BSD — **0 pacotes copyleft** (`COPYLEFT: []`).
 
 ---
 

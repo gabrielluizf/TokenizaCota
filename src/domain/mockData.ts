@@ -14,7 +14,7 @@ export const WALLET_PRESETS: WalletPreset[] = [
     id: 'active',
     label: 'Carteira ativa (Sepolia)',
     badge: 'Ao vivo',
-    description: 'Carteira real na rede de teste Sepolia com saldo e historico de transferencias.',
+    description: 'Carteira real na rede de teste Sepolia com saldo e histórico de transferências.',
     address: '0x33fb68441febc28da82142bcd7439fd06f72f292',
     mode: 'live',
   },
@@ -30,7 +30,7 @@ export const WALLET_PRESETS: WalletPreset[] = [
     id: 'snapshot',
     label: 'Ciclo da Marina (Snapshot)',
     badge: 'Exemplo local',
-    description: 'Dados locais ficticios com emissao, transferencia, bloqueio e resgate.',
+    description: 'Dados locais fictícios com emissão, transferência, bloqueio e resgate.',
     address: '0xMarina0000000000000000000000000000000101',
     mode: 'snapshot',
   },
@@ -57,57 +57,106 @@ export const ORACLE_SCENARIOS: OracleScenario[] = [
     id: 'up',
     label: 'Subiu para US$ 10,80',
     priceUsdCents: 1_080n,
-    tag: '+8,0% no dia ficticio',
-    helper: 'Os ativos da estrutura ficticia valorizaram em dolar.',
+    tag: '+8,0% no dia fictício',
+    helper: 'Os ativos da estrutura fictícia valorizaram em dólar.',
   },
   {
     id: 'flat',
     label: 'Manteve US$ 10,00',
     priceUsdCents: 1_000n,
     tag: '0,0% (mesmo valor da entrada)',
-    helper: 'Mesmo se a cota nao variar, custos de entrada e saida afetam o liquido.',
+    helper: 'Mesmo se a cota não variar, custos de entrada e saída afetam o líquido.',
   },
   {
     id: 'down',
     label: 'Caiu para US$ 9,20',
     priceUsdCents: 920n,
-    tag: '-8,0% no dia ficticio',
-    helper: 'O valor da cota tambem pode cair; tokenizar nao garante lucro.',
+    tag: '-8,0% no dia fictício',
+    helper: 'O valor da cota também pode cair; tokenizar não garante lucro.',
   },
 ];
 
 export const ORACLE_HISTORY_SAMPLE = [
-  { date: '01/12/2026', priceUsd: 'US$ 9,85', source: 'Oraculo Ficticio GDF' },
-  { date: '02/12/2026', priceUsd: 'US$ 10,00', source: 'Oraculo Ficticio GDF' },
-  { date: '03/12/2026', priceUsd: 'US$ 10,35', source: 'Oraculo Ficticio GDF' },
-  { date: '04/12/2026', priceUsd: 'US$ 10,00', source: 'Oraculo Ficticio GDF' },
+  { date: '01/12/2026', priceUsd: 'US$ 9,85', source: 'Oráculo Fictício GDF' },
+  { date: '02/12/2026', priceUsd: 'US$ 10,00', source: 'Oráculo Fictício GDF' },
+  { date: '03/12/2026', priceUsd: 'US$ 10,35', source: 'Oráculo Fictício GDF' },
+  { date: '04/12/2026', priceUsd: 'US$ 10,00', source: 'Oráculo Fictício GDF' },
 ];
 
-export const GLOSSARY_ONE_LINERS: { term: string; explanation: string }[] = [
-  {
-    term: 'Token / Cota tokenizada',
-    explanation: 'E a mesma cota de um investimento, so que registrada em um livro digital publico para qualquer pessoa conferir.',
+export interface GlossaryEntry {
+  key: string;
+  term: string;
+  explanation: string;
+}
+
+export const GLOSSARY_TERMS: Record<string, GlossaryEntry> = {
+  cota: {
+    key: 'cota',
+    term: 'Cota',
+    explanation: 'É a sua fatia de um investimento dividido entre várias pessoas, como um pedaço igual de um imóvel comprado em grupo.',
   },
-  {
+  'cota-tokenizada': {
+    key: 'cota-tokenizada',
+    term: 'Cota tokenizada',
+    explanation: 'É essa mesma fatia registrada como um recibo digital numerado em um cartório público na internet, onde você confere o que é seu sem depender de ninguém.',
+  },
+  blockchain: {
+    key: 'blockchain',
+    term: 'Cartório público (blockchain)',
+    explanation: 'Um caderno digital compartilhado e público onde ninguém consegue apagar linhas antigas — apenas adicionar novas movimentações.',
+  },
+  carteira: {
+    key: 'carteira',
+    term: 'Carteira (endereço 0x...)',
+    explanation: 'É como o número da sua conta neste cartório público (ex.: 0x33fb...f292) para identificar quem possui as cotas.',
+  },
+  contrato: {
+    key: 'contrato',
     term: 'Contrato inteligente',
-    explanation: 'Um programa com regras publicas que emite, transfere e barra cotas automaticamente quando uma condicao falha.',
+    explanation: 'Um programa com regras públicas que cria, transfere e barra cotas automaticamente quando alguma condição falha.',
   },
-  {
+  sepolia: {
+    key: 'sepolia',
+    term: 'Rede de teste Sepolia',
+    explanation: 'Uma cópia gratuita da rede Ethereum usada só para aprendizado e testes, sem dinheiro real.',
+  },
+  oraculo: {
+    key: 'oraculo',
+    term: 'Oráculo de preço',
+    explanation: 'O mensageiro que informa quanto vale 1 cota no dia — mostra o preço publicado, mas não audita se há dinheiro no banco.',
+  },
+  iof: {
+    key: 'iof',
+    term: 'IOF fictício',
+    explanation: 'Imposto sobre Operações Financeiras simulado apenas para mostrar como taxas reduzem o valor líquido antes da conversão.',
+  },
+  spread: {
+    key: 'spread',
+    term: 'Spread cambial fictício',
+    explanation: 'Diferença cobrada na troca de reais para dólares, simulada em 1,00% para tornar os custos transparentes.',
+  },
+  decimals: {
+    key: 'decimals',
     term: 'Decimals (6 casas)',
-    explanation: 'Divide 1 cota em 1.000.000 de pedacinhos para permitir fracoes exatas (1.000.000 unidades = 1,000000 cota).',
+    explanation: 'Divide 1 cota em 1.000.000 de pedacinhos para permitir frações exatas sem erro de arredondamento.',
   },
+  etherscan: {
+    key: 'etherscan',
+    term: 'Etherscan (explorador)',
+    explanation: 'Site público onde qualquer pessoa confere as transações originais gravadas na rede de teste Sepolia.',
+  },
+};
+
+export const GLOSSARY_ONE_LINERS: { term: string; explanation: string }[] = [
+  GLOSSARY_TERMS['cota-tokenizada'],
+  GLOSSARY_TERMS.contrato,
+  GLOSSARY_TERMS.decimals,
   {
     term: 'Evento Transfer',
-    explanation: 'Cada linha gravada no Livro Publico dizendo de quem saiu, para quem foi e quantas cotas mudaram de mao.',
+    explanation: 'Cada linha gravada no Livro Público dizendo de quem saiu, para quem foi e quantas cotas mudaram de mão.',
   },
-  {
-    term: 'Rede de teste (Sepolia)',
-    explanation: 'Uma copia gratuita da blockchain usada so para testes e aprendizado, sem dinheiro real.',
-  },
-  {
-    term: 'Oraculo de preco',
-    explanation: 'O mensageiro que publica quanto vale 1 cota no dia — mostra o preco informado, nao audita o lastro.',
-  },
+  GLOSSARY_TERMS.sepolia,
+  GLOSSARY_TERMS.oraculo,
 ];
 
 const SNAPSHOT_MARINA = '0xMarina0000000000000000000000000000000101';
@@ -127,7 +176,7 @@ export function buildMarinaSnapshotReport(): {
   const events: ChainEvent[] = [
     {
       id: 'snapshot:1',
-      txHash: 'Exemplo local (sem transacao real na Sepolia)',
+      txHash: 'Exemplo local (sem transação real na Sepolia)',
       blockNumber: 7100001n,
       transactionIndex: 0,
       logIndex: 0,
@@ -139,7 +188,7 @@ export function buildMarinaSnapshotReport(): {
     },
     {
       id: 'snapshot:2',
-      txHash: 'Exemplo local (sem transacao real na Sepolia)',
+      txHash: 'Exemplo local (sem transação real na Sepolia)',
       blockNumber: 7100012n,
       transactionIndex: 1,
       logIndex: 0,
@@ -151,7 +200,7 @@ export function buildMarinaSnapshotReport(): {
     },
     {
       id: 'snapshot:3',
-      txHash: 'Exemplo local (sem transacao real na Sepolia)',
+      txHash: 'Exemplo local (sem transação real na Sepolia)',
       blockNumber: 7100024n,
       transactionIndex: 0,
       logIndex: 1,
@@ -164,7 +213,7 @@ export function buildMarinaSnapshotReport(): {
     },
     {
       id: 'snapshot:4',
-      txHash: 'Exemplo local (sem transacao real na Sepolia)',
+      txHash: 'Exemplo local (sem transação real na Sepolia)',
       blockNumber: 7100038n,
       transactionIndex: 0,
       logIndex: 0,
@@ -184,7 +233,7 @@ export function buildMarinaSnapshotReport(): {
 
   return {
     walletAddress: SNAPSHOT_MARINA,
-    contractAddress: 'Snapshot local ficticio (CotaVivaToken demo)',
+    contractAddress: 'Snapshot local fictício (CotaVivaToken demo)',
     balanceRaw,
     timeline,
     reconciliationHeadline: reconciliation.headline,

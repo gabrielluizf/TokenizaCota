@@ -67,10 +67,10 @@ export function brlToCents(brlAmount: number): bigint {
 /** Valida se o aporte esta dentro do intervalo didatico da demonstracao (R$ 100 a R$ 50.000). */
 export function validateBrlAmountCents(brlCents: bigint): string | null {
   if (brlCents < MIN_BRL_CENTS) {
-    return 'Digite pelo menos R$ 100,00 para simular a emissao.';
+    return 'Digite pelo menos R$ 100,00 para simular a emissão.';
   }
   if (brlCents > MAX_BRL_CENTS) {
-    return 'Nesta demonstracao o limite por simulacao e de R$ 50.000,00.';
+    return 'Nesta demonstração o limite por simulação é de R$ 50.000,00.';
   }
   return null;
 }
