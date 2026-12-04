@@ -1,7 +1,7 @@
 # Storyboard — Vídeo Pitch **Cota Viva** (Hacklab Glina 2026 · Desafio 05)
 
-- **Duração total:** controlada dinamicamente por `video/src/audioTimeline.ts` (~2m12s, abaixo de `2m45s` e do teto de `3m00s` do Edital).
-- **Formato:** `1920×1080`, `30 fps`, `H.264 (--crf=18)` + áudio `AAC 192 kbps` (`pt-BR-FranciscaNeural`, ritmo calmo `~149 ppm`, pausas `360–480 ms`, normalizado em `-16 LUFS`).
+- **Duração total:** controlada dinamicamente por `video/src/audioTimeline.ts` (`4.185 frames` / `2m19,5s`, abaixo de `2m45s` e do teto de `3m00s` do Edital).
+- **Formato:** `1920×1080`, `30 fps`, `H.264 (--crf=18)` + áudio `AAC 192 kbps` (`pt-BR-FranciscaNeural`, ritmo calmo `~140 ppm`, pausas fiéis à pontuação portuguesa `520–750 ms` + `~1,12 s` nas mudanças de tópico, normalizado em `-16 LUFS`).
 - **Paleta:** Oficial do Hacklab Glina (`#F4F2ED`, `#EAE6DC`, `#FAF8F3`, `#241F1B`, `#2C2924`, `#8A6943`, `#355E47`, `#836323`, `#9E3A32`).
 
 | Cena | Quadro visual | Sincronia áudio × tela |

@@ -4,7 +4,7 @@
 >
 > - **Demo publicada (Vercel):** https://cota-viva.vercel.app
 > - **Repositório público (GitHub):** https://github.com/gabrielluizf/TokenizaCota
-> - **Vídeo pitch (2m09s, H.264 + AAC):** `video/out/hacklab-glina-cota-viva.mp4` *(subir link público no YouTube/Drive no campo `(iii)` da submissão)*
+> - **Vídeo pitch (2m19s, H.264 + AAC):** `video/out/hacklab-glina-cota-viva.mp4` *(subir link público no YouTube/Drive no campo `(iii)` da submissão)*
 
 ---
 

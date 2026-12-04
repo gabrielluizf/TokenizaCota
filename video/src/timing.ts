@@ -6,16 +6,16 @@ export const HEIGHT = 1080;
 export const TRANSITION_FRAMES = 10;
 export const MAX_DURATION_FRAMES = 4950; // 2m45s (165s)
 
-const secToFrames = (sec: number, padFrames = 8) => Math.ceil(sec * FPS) + padFrames;
+const secToFrames = (sec: number, padFrames = 18) => Math.ceil(sec * FPS) + padFrames;
 
 export const SCENE_DURATIONS = {
-  whatIs: secToFrames(AUDIO_TIMELINE.whatIs.durationSec, 8),
-  benefits: secToFrames(AUDIO_TIMELINE.benefits.durationSec, 8),
-  step1Mint: secToFrames(AUDIO_TIMELINE.step1Mint.durationSec, 8),
-  step2Transfer: secToFrames(AUDIO_TIMELINE.step2Transfer.durationSec, 8),
-  step3Blocked: secToFrames(AUDIO_TIMELINE.step3Blocked.durationSec, 8),
-  step4Redeem: secToFrames(AUDIO_TIMELINE.step4Redeem.durationSec, 8),
-  verifySepolia: secToFrames(AUDIO_TIMELINE.verifySepolia.durationSec, 8),
+  whatIs: secToFrames(AUDIO_TIMELINE.whatIs.durationSec, 18),
+  benefits: secToFrames(AUDIO_TIMELINE.benefits.durationSec, 18),
+  step1Mint: secToFrames(AUDIO_TIMELINE.step1Mint.durationSec, 18),
+  step2Transfer: secToFrames(AUDIO_TIMELINE.step2Transfer.durationSec, 18),
+  step3Blocked: secToFrames(AUDIO_TIMELINE.step3Blocked.durationSec, 18),
+  step4Redeem: secToFrames(AUDIO_TIMELINE.step4Redeem.durationSec, 18),
+  verifySepolia: secToFrames(AUDIO_TIMELINE.verifySepolia.durationSec, 18),
   closing: secToFrames(AUDIO_TIMELINE.closing.durationSec, 55), // +1.8s extra apos fala final para card final legivel
 } as const;
 

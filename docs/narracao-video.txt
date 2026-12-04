@@ -1,55 +1,62 @@
-[CENA 1 — O QUE É COTA TOKENIZADA]
+[CENA 1 — O QUE É COTA TOKENIZADA · entrada 350ms]
 Você já ouviu falar em cota tokenizada e achou complicado?
-[pausa 480ms]
+[pausa 750ms — pergunta]
 Pense em um imóvel comprado por várias pessoas, onde cada pedaço igual é uma cota.
-[pausa 420ms]
+[pausa 580ms — ponto final]
 A cota tokenizada é essa mesma fatia, registrada como um recibo digital em um cartório público na internet.
+[pausa de transição de tópico ~1,12s]
 
-[CENA 2 — O QUE VOCÊ GANHA]
+[CENA 2 — O QUE VOCÊ GANHA · entrada 350ms]
 E o que você ganha com isso?
-[pausa 460ms]
+[pausa 750ms — pergunta]
 Primeiro, você mesmo confere o que tem, sem depender de ninguém.
-[pausa 360ms]
+[pausa 580ms — ponto final]
 Segundo, regras automáticas protegem antes de qualquer erro, sem prometer lucro garantido.
+[pausa de transição de tópico ~1,12s]
 
-[CENA 3 — EXEMPLO MARINA: PASSO 1 (NASCE)]
+[CENA 3 — EXEMPLO MARINA: PASSO 1 (NASCE) · entrada 350ms]
 Veja o exemplo com a Marina, em três passos simples.
-[pausa 420ms]
-No passo um, a cota nasce. Ela simula cinco mil reais e vê as taxas fictícias antes de confirmar.
-[pausa 380ms]
+[pausa 580ms — ponto final]
+No passo um, a cota nasce. [pausa 520ms — ponto final] Ela simula cinco mil reais e vê as taxas fictícias antes de confirmar.
+[pausa 580ms — ponto final]
 O líquido vira dólares e cria noventa e oito vírgula trinta e duas cotas no Recibo Vivo.
+[pausa de transição de tópico ~1,12s]
 
-[CENA 4 — PASSO 2 (MUDA DE MÃO)]
+[CENA 4 — PASSO 2 (MUDA DE MÃO) · entrada 350ms]
 No passo dois, a cota muda de mão.
-[pausa 380ms]
+[pausa 580ms — ponto final]
 Marina envia trinta cotas para o Lucas, que já tem cadastro aprovado.
-[pausa 380ms]
-Ninguém rasga o recibo antigo: o sistema apenas grava uma nova linha e atualiza os saldos.
+[pausa 580ms — ponto final]
+Ninguém rasga o recibo antigo: [pausa 340ms — dois-pontos] o sistema apenas grava uma nova linha e atualiza os saldos.
+[pausa de transição de tópico ~1,12s]
 
-[CENA 5 — REGRA QUE BARRA]
+[CENA 5 — REGRA QUE BARRA · entrada 350ms]
 Mas e se tentarem enviar para o Carlos, que ainda não terminou o cadastro?
-[pausa 480ms]
+[pausa 750ms — pergunta]
 A regra dentro do contrato barra a operação antes de mover um centavo.
-[pausa 360ms]
+[pausa 580ms — ponto final]
 E explica o motivo na tela em português simples.
+[pausa de transição de tópico ~1,12s]
 
-[CENA 6 — PASSO 3 (É RESGATADA)]
+[CENA 6 — PASSO 3 (É RESGATADA) · entrada 350ms]
 No passo três, a cota é resgatada.
-[pausa 380ms]
+[pausa 580ms — ponto final]
 O valor do dia pode subir ou cair conforme os ativos.
-[pausa 360ms]
+[pausa 580ms — ponto final]
 Se cair para nove dólares e vinte centavos, Marina devolve suas cotas e recebe três mil cento e vinte e sete reais e setenta centavos líquidos.
+[pausa de transição de tópico ~1,12s]
 
-[CENA 7 — VERIFIQUE SUA COTA (SEPOLIA)]
+[CENA 7 — VERIFIQUE SUA COTA (SEPOLIA) · entrada 350ms]
 Para provar fora da simulação, criamos a aba Verifique sua cota.
-[pausa 400ms]
+[pausa 580ms — ponto final]
 Com um clique e sem instalar nada, ela lê um contrato real na rede de teste Sepolia.
-[pausa 380ms]
+[pausa 580ms — ponto final]
 Traduz cada registro para português simples, traz o link no Etherscan e separa erro de rede de saldo zero.
+[pausa de transição de tópico ~1,12s]
 
-[CENA 8 — FRONTEIRA E ENCERRAMENTO]
+[CENA 8 — FRONTEIRA E ENCERRAMENTO · entrada 350ms]
 O registro público comprova posse e histórico, mas não garante lucro nem audita o lastro.
-[pausa 460ms]
+[pausa 620ms — ponto final]
 Tudo aqui é cenário fictício, não é recomendação de investimento.
-[pausa 420ms]
+[pausa 620ms — ponto final]
 Teste agora em cota traço viva ponto vercel ponto app.
