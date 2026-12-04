@@ -2,9 +2,21 @@ import { loadFont as loadDisplay } from '@remotion/google-fonts/PlusJakartaSans'
 import { loadFont as loadSans } from '@remotion/google-fonts/Inter';
 import { loadFont as loadMono } from '@remotion/google-fonts/JetBrainsMono';
 
-const displayFont = loadDisplay('normal', { weights: ['700', '800'] });
-const sansFont = loadSans('normal', { weights: ['400', '600', '700'] });
-const monoFont = loadMono('normal', { weights: ['500', '700'] });
+const displayFont = loadDisplay('normal', {
+  weights: ['700', '800'],
+  subsets: ['latin'],
+  ignoreTooManyRequestsWarning: true,
+});
+const sansFont = loadSans('normal', {
+  weights: ['400', '600', '700'],
+  subsets: ['latin'],
+  ignoreTooManyRequestsWarning: true,
+});
+const monoFont = loadMono('normal', {
+  weights: ['500', '700'],
+  subsets: ['latin'],
+  ignoreTooManyRequestsWarning: true,
+});
 
 export const THEME = {
   colors: {

@@ -1,23 +1,26 @@
-[00:00 - 00:15 | GANCHO]
-Quando alguem ouve "cota tokenizada", costuma pensar em codigo complicado ou ate em golpe. O Cota Viva mostra, em menos de tres minutos, que uma cota e so um Recibo Vivo registrado em um Livro Publico que voce mesmo confere.
+[00:00 - 00:10 | 1. GANCHO]
+Você já pensou em investir fora do país, mas travou quando ouviu "cota tokenizada"?
 
-[00:15 - 00:30 | PROBLEMA]
-Exploradores de blockchain foram feitos para programadores. Quem esta comecando nao sabe como a cota nasce, muda de mao ou volta em reais. Nossa solucao traduz tudo isso em portugues simples, sem jargao.
+[00:10 - 00:25 | 2. PROBLEMA + DESAFIO 05]
+Exploradores tradicionais mostram códigos técnicos que assustam quem está começando. No Desafio 05, traduzimos em português simples como a cota nasce, muda de mão e é resgatada.
 
-[00:30 - 01:00 | ETAPA 1 - NASCE]
-Conheca a Marina, investidora iniciante. Ela simula cinco mil reais, ve exatamente quanto custa cada etapa ate virar dolar, e emite seu recibo de noventa e oito virgula trinta e duas cotas. O Livro Publico carimba e registra a criacao na hora.
+[00:25 - 00:55 | 3. DEMO - PASSO 1: NASCE]
+Na Jornada da Marina, R$ 5.000 mostram IOF (0,38%), spread (1%) e tarifa (R$ 15) antes de confirmar. Ao câmbio de R$ 5,00, os R$ 4.916 líquidos viram US$ 983,20 — ou 98,320000 cotas a US$ 10. Ao clicar em Emitir, o Recibo Vivo recebe o carimbo EMITIDA e grava a 1ª linha no Livro Público.
 
-[01:00 - 01:25 | ETAPA 2 - MUDA DE MAO]
-Quando Marina envia trinta cotas para Lucas, que ja tem cadastro aprovado, ninguem rasga o recibo anterior: o Livro Publico adiciona uma nova linha e atualiza os dois saldos automaticamente.
+[00:55 - 01:17 | 4. DEMO - PASSO 2: MUDA DE MÃO]
+Marina transfere 30,000000 cotas para Lucas, que já tem cadastro verificado. Saldos recalculam na hora (68,320000 e 30,000000) e o Livro Público ganha o carimbo TRANSFERIDA.
 
-[01:25 - 01:50 | ETAPA 3 - REGRA QUE BARRA + VER POR DENTRO]
-E se tentarem enviar para quem ainda nao concluiu o cadastro? O proprio contrato barra a operacao antes de mover um centavo e explica o motivo em portugues simples. E quem quiser ver os bastidores liga o modo "Ver por dentro".
+[01:17 - 01:37 | 5. DEMO - PASSO 3: REGRA QUE BARRA]
+Se tentarem enviar para Carlos, com cadastro pendente, a regra do próprio contrato barra. O Recibo recua intacto e explica o motivo em português simples — sem mover saldo.
 
-[01:50 - 02:10 | ETAPA 4 - E RESGATADA]
-Na hora de resgatar, Marina testa o preco do dia no Oraculo — mostrando com transparencia que o valor pode subir ou cair — devolve as cotas e recebe o valor liquido em reais.
+[01:37 - 01:55 | 6. DEMO - PASSO 4: É RESGATADA]
+No resgate, o Oráculo fictício mostra que a cota pode subir ou cair — tokenizar não garante lucro. Com a cota a US$ 9,20, Marina devolve as cotas e recebe R$ 3.127,70 líquidos na simulação.
 
-[02:10 - 02:30 | VERIFIQUE SUA COTA NA SEPOLIA]
-Na aba "Verifique sua cota", qualquer pessoa testa carteiras reais na rede Sepolia com um clique, confere a transacao no Etherscan e ve o que a blockchain realmente comprova — separando saldo zero de erro de rede.
+[01:55 - 02:15 | 7. VERIFIQUE SUA COTA (SEPOLIA + ERRO)]
+Em "Verifique sua cota", carteiras de 1 clique leem ao vivo a Ethereum Sepolia com link no Etherscan. E erro de consulta RPC aparece separado de saldo zero, com opção de tentar de novo ou ver snapshot.
 
-[02:30 - 02:40 | FECHAMENTO]
-Esse e o Cota Viva: financas internacionais mais claras, acessiveis e seguras para quem nunca investiu. Obrigado!
+[02:15 - 02:30 | 8. TOGGLE "VER POR DENTRO"]
+Por padrão, zero jargão. Quem quiser ver os bastidores liga o botão "Ver por dentro". Cada termo técnico ganha 1 frase simples — e pode ser desligado a qualquer momento.
+
+[02:30 - 02:39 | 9. FECHAMENTO + FRONTEIRA + AVISO]
+Veja o que o registro comprova (saldo e histórico) e o que fica fora (lastro e pagamento). Cenário fictício, não é recomendação de investimento. Teste agora em cota-viva.vercel.app.

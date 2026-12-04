@@ -93,7 +93,7 @@ export const Scene: React.FC<SceneProps> = ({ stepLabel, children }) => {
 
       <div
         style={{
-          padding: `32px ${THEME.safeZone.marginX}px 180px`,
+          padding: `28px ${THEME.safeZone.marginX}px 218px`,
           height: 'calc(100% - 87px)',
           boxSizing: 'border-box',
         }}

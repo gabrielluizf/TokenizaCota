@@ -1,34 +1,32 @@
-# Roteiro do Vídeo Pitch — **Cota Viva** (2m40s · Máximo 3 minutos)
+# Roteiro Final do Vídeo Pitch — **Cota Viva** (2m39s · H.264 1080p @ 30fps)
 
-> **Especificação recomendada:** MP4 1920×1080, 30 fps, legendas em português legíveis (contraste AA), duração alvo **2m40s (160s)** para ter folga de 20s abaixo do limite de 3 minutos do Edital.
-> **Regra do Edital (Item 9.2-A b/c):** publicar como **Público** ou **Não listado** (nunca Privado) no YouTube/Vimeo e testar em aba anônima.
-
----
-
-## 1. Roteiro Cena a Cena (2m40s)
-
-| Tempo | Duração | Cena / O que aparece na tela | Narração / Texto falado |
-| :--- | :---: | :--- | :--- |
-| **0:00 – 0:15** | 15s | **Gancho:** Tela inicial do **Cota Viva** aberta na demo publicada, com destaque no **Recibo Vivo #0001-MARINA** e na pergunta *"O que é a minha cota, afinal?"*. | *"Quando alguém ouve 'cota tokenizada', costuma pensar em código complicado ou até em golpe. O Cota Viva mostra, em menos de três minutos, que uma cota é só um Recibo Vivo registrado em um Livro Público que você mesmo confere."* |
-| **0:15 – 0:30** | 15s | **Problema:** Mostrar rapidamente um explorador tradicional cheio de hashes hexadecimais vs. a tela limpa do Cota Viva em português simples. | *"Exploradores de blockchain foram feitos para programadores. Quem está começando não sabe como a cota nasce, muda de mão ou volta em reais. Nossa solução traduz tudo isso sem jargão."* |
-| **0:30 – 1:00** | 30s | **Etapa 1 — Nasce:** Na aba *Jornada da Marina*, digitar `R$ 5.000`, mostrar IOF, spread, taxa, câmbio `R$ 5,00` e clicar **Emitir Recibo Vivo para Marina** (`98,320000 cotas`). Carimbo `EMITIDA` aparece e o Livro Público ganha a 1ª linha. | *"Conheça a Marina, investidora iniciante. Ela simula cinco mil reais, vê exatamente quanto custa cada etapa até virar dólar, e emite seu recibo de noventa e oito vírgula trinta e duas cotas. O Livro Público carimba e registra a criação na hora."* |
-| **1:00 – 1:25** | 25s | **Etapa 2 — Muda de mão:** Passo 2, transferir `30` cotas para **Lucas (verificado)**. Mostrar saldos da Marina (`68,320000`) e do Lucas (`30,000000`) recalculando ao vivo e novo carimbo `TRANSFERIDA`. | *"Quando Marina envia trinta cotas para Lucas, que já tem cadastro aprovado, ninguém rasga o recibo anterior: o Livro Público adiciona uma nova linha e atualiza os dois saldos automaticamente."* |
-| **1:25 – 1:50** | 25s | **Etapa 3 — Regra que barra + Ver por dentro:** Passo 3, escolher **Carlos (Cadastro pendente)** e clicar **Testar regra que barra**. Recibo treme e exibe `BARRADA`. Ligar o toggle **Ver por dentro** no topo para mostrar `TransferBlocked` e o glossário de 1 frase. | *"E se tentarem enviar para quem ainda não concluiu o cadastro? O próprio contrato barra a operação antes de mover um centavo e explica o motivo em português simples. E quem quiser ver os bastidores liga o modo 'Ver por dentro'."* |
-| **1:50 – 2:10** | 20s | **Etapa 4 — É resgatada:** Passo 4, alternar o Oráculo fictício entre *Subiu US$ 10,80* e *Caiu US$ 9,20* e clicar **Resgatar cotas da Marina**. Carimbo `RESGATADA` e valor de volta em reais. | *"Na hora de resgatar, Marina testa o preço do dia no Oráculo — mostrando com transparência que o valor pode subir ou cair — devolve as cotas e recebe o valor líquido em reais."* |
-| **2:10 – 2:30** | 20s | **Página "Verifique sua cota" (Sepolia ao vivo):** Trocar para a aba **Verifique sua cota**, clicar em **Carteira ativa (Sepolia)**, mostrar o saldo + linha do tempo lidos ao vivo, clicar em **Ver transação original** (Etherscan) e mostrar **Carteira zerada** vs **Simular falha de rede** + quadro *"O que a blockchain prova vs. o que fica fora"*. | *"Na aba 'Verifique sua cota', qualquer pessoa testa carteiras reais na rede Sepolia com um clique, confere a transação no Etherscan e vê o que a blockchain realmente comprova — separando saldo zero de erro de rede."* |
-| **2:30 – 2:40** | 10s | **Fechamento:** Card final com nome **Cota Viva**, aviso de cenário fictício, link da demo na Vercel e link do repositório público no GitHub (MIT). | *"Esse é o Cota Viva: finanças internacionais mais claras, acessíveis e seguras para quem nunca investiu. Obrigado!"* |
+> **Especificação verificada:** `1920×1080` · `30 fps` · `H.264 (--crf=18)` · `4.780 frames` = **`2m39,3s`** (abaixo do teto de `2m45s` e do limite de `3 min` do Edital).
+> **Fontes de verdade:** `docs/conceito.md`, `docs/edital-checklist.md`, `src/` (`src/domain/quotaMath.ts`) e a demo publicada em `https://cota-viva.vercel.app`.
 
 ---
 
-## 2. Lista de Tomadas OBS para Gravação (1920×1080, 30 fps)
+## 1. Roteiro Sincronizado Cena a Cena (`video/STORYBOARD.md`)
 
-> Grave na URL pública da Vercel em **janela anônima limpa** (sem barra de favoritos), zoom em 100% ou 110%.
+| Tempo | Duração | Cena | O que aparece na tela (demo real + motion) | Narração / Legenda embutida |
+| :---: | :---: | :--- | :--- | :--- |
+| **0:00 – 0:10** | 10s | **1. Gancho** | Pergunta direta *"Você investe fora do país… mas sabe o que é a sua cota?"* + zoom suave no Recibo Vivo real e Lina. | *"Você já pensou em investir fora do país, mas travou quando ouviu 'cota tokenizada'?"* |
+| **0:10 – 0:25** | 15s | **2. Problema + Desafio 05** | Contraste: explorador técnico (`0xddf252ad... · uint256`) vs. tradução humana no Desafio 05. | *"Exploradores tradicionais mostram códigos técnicos que assustam quem está começando. No Desafio 05, traduzimos em português simples como a cota nasce, muda de mão e é resgatada."* |
+| **0:25 – 0:55** | 30s | **3. Demo · Nasce** | Tela real da Jornada da Marina: `R$ 5.000,00` descontando IOF `0,38%` (`-R$ 19`), spread `1,00%` (`-R$ 50`) e tarifa (`-R$ 15`) -> líquido `R$ 4.916,00` -> câmbio `R$ 5,00/USD` = `US$ 983,20` -> `98,320000 cotas` + carimbo `EMITIDA`. | *"Na Jornada da Marina, R$ 5.000 mostram IOF (0,38%), spread (1%) e tarifa (R$ 15) antes de confirmar. Ao câmbio de R$ 5,00, os R$ 4.916 líquidos viram US$ 983,20 — ou 98,320000 cotas a US$ 10. Ao clicar em Emitir, o Recibo Vivo recebe o carimbo EMITIDA e grava a 1ª linha no Livro Público."* |
+| **0:55 – 1:17** | 22s | **4. Demo · Muda de mão** | Tela real de transferência de `30,000000 cotas` para Lucas (cadastro verificado) -> saldos `68,320000` e `30,000000` + carimbo `TRANSFERIDA`. | *"Marina transfere 30,000000 cotas para Lucas, que já tem cadastro verificado. Saldos recalculam na hora (68,320000 e 30,000000) e o Livro Público ganha o carimbo TRANSFERIDA."* |
+| **1:17 – 1:37** | 20s | **5. Demo · Regra que barra** | Tela real da tentativa para Carlos (cadastro pendente): operação barrada com explicação em português simples e carimbo `BARRADA` (saldo intacto `68,320000`). | *"Se tentarem enviar para Carlos, com cadastro pendente, a regra do próprio contrato barra. O Recibo recua intacto e explica o motivo em português simples — sem mover saldo."* |
+| **1:37 – 1:55** | 18s | **6. Demo · É resgatada** | Tela real do Passo 4 com Oráculo fictício (`Caiu para US$ 9,20`) -> `68,32 cotas` viram `R$ 3.127,70` líquidos + carimbo `RESGATADA`. | *"No resgate, o Oráculo fictício mostra que a cota pode subir ou cair — tokenizar não garante lucro. Com a cota a US$ 9,20, Marina devolve as cotas e recebe R$ 3.127,70 líquidos na simulação."* |
+| **1:55 – 2:15** | 20s | **7. Verifique sua cota (Sepolia + Erro)** | Tela real da aba *Verifique sua cota* lendo `0x1c7D...7238` via 4 RPCs públicos na Sepolia + link Etherscan + estado real de erro RPC separado de saldo zero (`ERRO RPC ≠ 0,000000`). | *"Em 'Verifique sua cota', carteiras de 1 clique leem ao vivo a Ethereum Sepolia com link no Etherscan. E erro de consulta RPC aparece separado de saldo zero, com opção de tentar de novo ou ver snapshot."* |
+| **2:15 – 2:30** | 15s | **8. Toggle "Ver por dentro"** | Capturas reais alternando o switch **Ver por dentro** (Ligado -> Desligado), revelando `decimals=6`, `TransferBlocked` e glossário de 1 frase. | *"Por padrão, zero jargão. Quem quiser ver os bastidores liga o botão 'Ver por dentro'. Cada termo técnico ganha 1 frase simples — e pode ser desligado a qualquer momento."* |
+| **2:30 – 2:39** | 9,3s | **9. Fechamento + Fronteira + Aviso** | Tela real do quadro *O que a blockchain comprova vs. o que fica fora* + tela final legível (> 4s) com `cota-viva.vercel.app`, `github.com/gabrielluizf/TokenizaCota` e aviso completo. | *"Veja o que o registro comprova (saldo e histórico) e o que fica fora (lastro e pagamento). Cenário fictício, não é recomendação de investimento. Teste agora em cota-viva.vercel.app."* |
 
-| Arquivo | O que fazer na tela | Duração alvo |
-| :--- | :--- | :---: |
-| `01-abertura.mp4` | Mostrar o topo e Hero da demo publicada na Vercel + passar o mouse nos 2 botões principais. | 15s |
-| `02-marina-nasce.mp4` | Na *Jornada da Marina*, digitar `5000`, esperar o cálculo aparecer, clicar em **Emitir Recibo Vivo para Marina** e mostrar o carimbo `EMITIDA`. | 30s |
-| `03-marina-transfere.mp4` | No Passo 2, manter `30`, clicar **Transferir para Lucas**, mostrar saldos atualizados e nova linha no Livro Público. | 25s |
-| `04-regra-barra-por-dentro.mp4` | No Passo 3, clicar **Testar regra que barra**, esperar o card vermelho, ligar o toggle **Ver por dentro** no cabeçalho e rolar brevemente pelo glossário/código. | 25s |
-| `05-resgate-oraculo.mp4` | Desligar **Ver por dentro**, ir ao Passo 4, alternar *Subiu* e *Caiu*, clicar **Resgatar cotas da Marina** e mostrar `RESGATADA`. | 20s |
-| `06-verifique-sepolia.mp4` | Clicar na aba **Verifique sua cota**, clicar em **Carteira ativa (Sepolia)**, clicar em **Carteira zerada**, clicar em **Simular falha de rede** e rolar até o quadro *"O que o registro na blockchain prova"*. | 25s |
+---
+
+## 2. Mixagem e Prévia Local (`@remotion/player`)
+- **Áudio opcional:** se desejar gravar voz humana, salve em `video/public/audio/narracao.mp3` (alvo de loudness `-16 LUFS` integrado, pico real `≤ -1 dBTP`; crossfade e fade-in/out de `1s` já implementados em `video/src/components/AudioTrack.tsx`) e passe `hasNarrationAudio: true` em `video/src/Root.tsx`.
+- **Gravações OBS opcionais:** se preferir substituir telas estáticas por vídeo em movimento, salve clipes `1920×1080` em `video/public/clips/` (duração máxima por tomada igual à tabela acima).
+- **Prévia no navegador antes de renderizar:**
+  ```powershell
+  cd video
+  npm run preview:player
+  ```
+  Acesse `http://localhost:4175/preview.html` para assistir, pular para qualquer cena e conferir as guias de área segura (`5%` / `10%` inferior).
